@@ -284,5 +284,57 @@
     "region": "Region 21, Los Angeles, California",
     "url": "https://www.nlrb.gov/case/21-CA-400437",
     "archivedAt": "2026-12-03T00:08:46.694Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "General Dynamics",
+    "caseNumber": "28-RC-400411",
+    "dateFiled": "12/02/2026",
+    "caseType": "RC",
+    "status": "Open",
+    "location": "White Sands Missile Range, NM",
+    "region": "Region 28, Phoenix, Arizona",
+    "url": "https://www.nlrb.gov/case/28-RC-400411",
+    "archivedAt": "2026-12-03T12:04:43.862Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "General Dynamics",
+    "caseNumber": "28-RC-400411",
+    "dateFiled": "12/02/2026",
+    "caseType": "RC",
+    "status": "Open",
+    "location": "White Sands Missile Range, NM",
+    "region": "Region 28, Phoenix, Arizona",
+    "url": "https://www.nlrb.gov/case/28-RC-400411",
+    "archivedAt": "2026-12-03T12:04:43.862Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Hawaii Theatre Center",
+    "caseNumber": "20-CA-400438",
+    "dateFiled": "12/02/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Honolulu, HI",
+    "region": "Region 20, San Francisco, California",
+    "url": "https://www.nlrb.gov/case/20-CA-400438",
+    "archivedAt": "2026-12-03T12:04:43.862Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Scranton, LLC",
+    "caseNumber": "04-CA-400439",
+    "dateFiled": "12/02/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Scranton, PA",
+    "region": "Region 04, Philadelphia, Pennsylvania",
+    "url": "https://www.nlrb.gov/case/04-CA-400439",
+    "archivedAt": "2026-12-03T12:04:43.862Z"
   }
 ]
