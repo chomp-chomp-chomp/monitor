@@ -180,5 +180,31 @@
     "region": "Region 27, Denver, Colorado",
     "url": "https://www.nlrb.gov/case/27-CA-400510",
     "archivedAt": "2026-12-04T00:08:11.269Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Comprehensive Logistics, Inc.",
+    "caseNumber": "04-CA-400518",
+    "dateFiled": "12/03/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Philadelphia, PA",
+    "region": "Region 04, Philadelphia, Pennsylvania",
+    "url": "https://www.nlrb.gov/case/04-CA-400518",
+    "archivedAt": "2026-12-04T04:02:51.299Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "CVS Health",
+    "caseNumber": "21-CA-400531",
+    "dateFiled": "12/03/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "La Habra, CA",
+    "region": "Region 21, Los Angeles, California",
+    "url": "https://www.nlrb.gov/case/21-CA-400531",
+    "archivedAt": "2026-12-04T04:02:51.299Z"
   }
 ]
