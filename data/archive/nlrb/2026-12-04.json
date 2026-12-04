@@ -206,5 +206,18 @@
     "region": "Region 21, Los Angeles, California",
     "url": "https://www.nlrb.gov/case/21-CA-400531",
     "archivedAt": "2026-12-04T04:02:51.299Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Sysco Riverside",
+    "caseNumber": "21-CA-400516",
+    "dateFiled": "12/03/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "March Air Reserve Base, CA",
+    "region": "Region 21, Los Angeles, California",
+    "url": "https://www.nlrb.gov/case/21-CA-400516",
+    "archivedAt": "2026-12-04T08:03:13.923Z"
   }
 ]
