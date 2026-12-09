@@ -154,5 +154,18 @@
     "region": "Region 21, Los Angeles, California",
     "url": "https://www.nlrb.gov/case/21-RC-400832",
     "archivedAt": "2026-12-09T04:03:44.719Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Steve Williams",
+    "caseNumber": "04-CA-400834",
+    "dateFiled": "12/09/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Philadelphia, PA",
+    "region": "Region 04, Philadelphia, Pennsylvania",
+    "url": "https://www.nlrb.gov/case/04-CA-400834",
+    "archivedAt": "2026-12-09T12:03:57.492Z"
   }
 ]
