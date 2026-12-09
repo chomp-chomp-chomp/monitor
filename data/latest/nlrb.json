@@ -1,18 +1,5 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-09T04:03:44.719Z",
-  "records": [
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "USC Arcadia Clinical Laboratory, Norris Comprehensive Cancer Center",
-      "caseNumber": "21-RC-400832",
-      "dateFiled": "12/08/2026",
-      "caseType": "RC",
-      "status": "Open",
-      "location": "Arcadia, CA",
-      "region": "Region 21, Los Angeles, California",
-      "url": "https://www.nlrb.gov/case/21-RC-400832"
-    }
-  ]
+  "checkedAt": "2026-12-09T08:04:09.849Z",
+  "records": []
 }
