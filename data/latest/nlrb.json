@@ -1,138 +1,18 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-09T00:05:46.300Z",
+  "checkedAt": "2026-12-09T04:03:44.719Z",
   "records": [
     {
       "source": "nlrb",
       "sourceLabel": "NLRB",
-      "caseName": "Bakery, Confectionary, Tobacco, and Grain Millers, Local 36G (Big Heart Pet Brands, Milkbone)",
-      "caseNumber": "03-CB-400801",
-      "dateFiled": "12/08/2026",
-      "caseType": "CB",
-      "status": "Open",
-      "location": "Buffalo, NY",
-      "region": "Region 03, Buffalo, New York",
-      "url": "https://www.nlrb.gov/case/03-CB-400801"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Peace Coffee PBC",
-      "caseNumber": "18-CA-400806",
-      "dateFiled": "12/08/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Minneapolis, MN",
-      "region": "Region 18, Minneapolis, Minnesota",
-      "url": "https://www.nlrb.gov/case/18-CA-400806"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Prysmian Cables and Systems USA, LLC",
-      "caseNumber": "25-CA-400817",
-      "dateFiled": "12/08/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Indianapolis, IN",
-      "region": "Region 25, Indianapolis, Indiana",
-      "url": "https://www.nlrb.gov/case/25-CA-400817"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Sterling Stamping",
-      "caseNumber": "07-CA-400818",
-      "dateFiled": "12/08/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Sterling Heights, MI",
-      "region": "Region 07, Detroit, Michigan",
-      "url": "https://www.nlrb.gov/case/07-CA-400818"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "United States Postal Service",
-      "caseNumber": "25-CA-400811",
-      "dateFiled": "12/08/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Eldridge, IA",
-      "region": "Region 25, Indianapolis, Indiana",
-      "url": "https://www.nlrb.gov/case/25-CA-400811"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "PJ's Plumbing & Heating",
-      "caseNumber": "19-CA-400812",
-      "dateFiled": "12/08/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Belgrade, MT",
-      "region": "Region 19, Seattle, Washington",
-      "url": "https://www.nlrb.gov/case/19-CA-400812"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Young Brothers, LLC",
-      "caseNumber": "20-CA-400821",
-      "dateFiled": "12/08/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Honolulu, HI",
-      "region": "Region 20, San Francisco, California",
-      "url": "https://www.nlrb.gov/case/20-CA-400821"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Kienstra Ready Mix",
-      "caseNumber": "14-CA-400823",
-      "dateFiled": "12/08/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Marthasville, MO",
-      "region": "Region 14, Saint Louis, Missouri",
-      "url": "https://www.nlrb.gov/case/14-CA-400823"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Delaware River Stevedores",
-      "caseNumber": "04-CA-400824",
-      "dateFiled": "12/08/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Philadelphia, PA",
-      "region": "Region 04, Philadelphia, Pennsylvania",
-      "url": "https://www.nlrb.gov/case/04-CA-400824"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Urban Properties Advisors/UPA",
-      "caseNumber": "13-CA-400829",
-      "dateFiled": "12/08/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Lincolnwood, IL",
-      "region": "Region 13, Chicago, Illinois",
-      "url": "https://www.nlrb.gov/case/13-CA-400829"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Sunstone Strategies",
-      "caseNumber": "32-RC-400830",
+      "caseName": "USC Arcadia Clinical Laboratory, Norris Comprehensive Cancer Center",
+      "caseNumber": "21-RC-400832",
       "dateFiled": "12/08/2026",
       "caseType": "RC",
       "status": "Open",
-      "location": "Oakland, CA",
-      "region": "Region 32, Oakland, California",
-      "url": "https://www.nlrb.gov/case/32-RC-400830"
+      "location": "Arcadia, CA",
+      "region": "Region 21, Los Angeles, California",
+      "url": "https://www.nlrb.gov/case/21-RC-400832"
     }
   ]
 }
