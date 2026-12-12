@@ -1,5 +1,5 @@
 {
-  "ok": true,
-  "checkedAt": "2026-12-12T04:03:37.606Z",
-  "records": []
+  "ok": false,
+  "checkedAt": "2026-12-12T08:03:49.711Z",
+  "error": "Found no filing cards (.rer-content) on the NLRB recent-filings page — the page structure may have changed.\npage title: \"Request Rejected\"\n.rer-content count: 0\n<table> count: 0\nbody text preview: \"The requested URL was rejected. Please consult with your administrator.Your support ID is: 15144517906509019669[Go Back]\""
 }
