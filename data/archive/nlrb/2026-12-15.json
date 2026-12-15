@@ -609,5 +609,70 @@
     "region": "Region 05, Baltimore, Maryland",
     "url": "https://www.nlrb.gov/case/05-CA-401306",
     "archivedAt": "2026-12-15T16:03:18.640Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "PP&L Utility",
+    "caseNumber": "04-CA-401311",
+    "dateFiled": "12/15/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Allentown, PA",
+    "region": "Region 04, Philadelphia, Pennsylvania",
+    "url": "https://www.nlrb.gov/case/04-CA-401311",
+    "archivedAt": "2026-12-15T20:03:42.375Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Fred Meyer, Inc.",
+    "caseNumber": "19-CA-401332",
+    "dateFiled": "12/15/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Portland, OR",
+    "region": "Region 19, Seattle, Washington",
+    "url": "https://www.nlrb.gov/case/19-CA-401332",
+    "archivedAt": "2026-12-15T20:03:42.375Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "United States Postal Service",
+    "caseNumber": "19-CA-401338",
+    "dateFiled": "12/15/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Redmond, WA",
+    "region": "Region 19, Seattle, Washington",
+    "url": "https://www.nlrb.gov/case/19-CA-401338",
+    "archivedAt": "2026-12-15T20:03:42.375Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "ILA 2070 (QSL Nasco)",
+    "caseNumber": "13-CB-401343",
+    "dateFiled": "12/15/2026",
+    "caseType": "CB",
+    "status": "Open",
+    "location": "Chicago, IL",
+    "region": "Region 13, Chicago, Illinois",
+    "url": "https://www.nlrb.gov/case/13-CB-401343",
+    "archivedAt": "2026-12-15T20:03:42.375Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Pepsi Bottling Ventures",
+    "caseNumber": "10-CA-401354",
+    "dateFiled": "12/15/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Winston-Salem, NC",
+    "region": "Region 10, Atlanta, Georgia",
+    "url": "https://www.nlrb.gov/case/10-CA-401354",
+    "archivedAt": "2026-12-15T20:03:42.375Z"
   }
 ]
