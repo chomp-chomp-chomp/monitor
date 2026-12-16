@@ -1,18 +1,5 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-16T04:02:37.337Z",
-  "records": [
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Providence St. Joseph Hospital Orange",
-      "caseNumber": "21-CA-401386",
-      "dateFiled": "12/15/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Orange, CA",
-      "region": "Region 21, Los Angeles, California",
-      "url": "https://www.nlrb.gov/case/21-CA-401386"
-    }
-  ]
+  "checkedAt": "2026-12-16T08:02:40.567Z",
+  "records": []
 }
