@@ -1,5 +1,18 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-18T04:02:49.568Z",
-  "records": []
+  "checkedAt": "2026-12-18T08:03:08.597Z",
+  "records": [
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "Wangge Gallery",
+      "caseNumber": "20-CA-401628",
+      "dateFiled": "12/17/2026",
+      "caseType": "CA",
+      "status": "Open",
+      "location": "Honolulu, HI",
+      "region": "Region 20, San Francisco, California",
+      "url": "https://www.nlrb.gov/case/20-CA-401628"
+    }
+  ]
 }
