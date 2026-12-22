@@ -1,5 +1,42 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-22T04:02:33.134Z",
-  "records": []
+  "checkedAt": "2026-12-22T08:02:40.760Z",
+  "records": [
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "Horseshoe Indianapolis",
+      "caseNumber": "25-CA-401817",
+      "dateFiled": "12/21/2026",
+      "caseType": "CA",
+      "status": "Open",
+      "location": "Shelbyville, IN",
+      "region": "Region 25, Indianapolis, Indiana",
+      "url": "https://www.nlrb.gov/case/25-CA-401817"
+    },
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "Horseshoe Indianapolis",
+      "caseNumber": "25-CA-401817",
+      "dateFiled": "12/21/2026",
+      "caseType": "CA",
+      "status": "Open",
+      "location": "Shelbyville, IN",
+      "region": "Region 25, Indianapolis, Indiana",
+      "url": "https://www.nlrb.gov/case/25-CA-401817"
+    },
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "United States Postal Service",
+      "caseNumber": "05-CA-401851",
+      "dateFiled": "12/21/2026",
+      "caseType": "CA",
+      "status": "Open",
+      "location": "Baltimore, MD",
+      "region": "Region 05, Baltimore, Maryland",
+      "url": "https://www.nlrb.gov/case/05-CA-401851"
+    }
+  ]
 }
