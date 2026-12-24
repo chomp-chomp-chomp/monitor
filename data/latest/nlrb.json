@@ -1,138 +1,42 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-24T00:05:28.333Z",
+  "checkedAt": "2026-12-24T04:02:55.572Z",
   "records": [
     {
       "source": "nlrb",
       "sourceLabel": "NLRB",
-      "caseName": "Echo Tap & Grill",
-      "caseNumber": "18-RC-402043",
-      "dateFiled": "12/23/2026",
-      "caseType": "RC",
-      "status": "Open",
-      "location": "Madison, WI",
-      "region": "Region 18, Minneapolis, Minnesota",
-      "url": "https://www.nlrb.gov/case/18-RC-402043"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Long Beach Memorial Medical Center d/b/a MemorialCare Long Beach Medical Center and MemorialCare Miller Children's & Women's Hospital Long Beach",
-      "caseNumber": "21-CA-402044",
+      "caseName": "Therapeutic Application Practice, LLC",
+      "caseNumber": "05-CA-402050",
       "dateFiled": "12/23/2026",
       "caseType": "CA",
       "status": "Open",
-      "location": "Long Beach, CA",
-      "region": "Region 21, Los Angeles, California",
-      "url": "https://www.nlrb.gov/case/21-CA-402044"
+      "location": "Midlothian, VA",
+      "region": "Region 05, Baltimore, Maryland",
+      "url": "https://www.nlrb.gov/case/05-CA-402050"
     },
     {
       "source": "nlrb",
       "sourceLabel": "NLRB",
-      "caseName": "Just Tires",
-      "caseNumber": "31-RC-402040",
-      "dateFiled": "12/23/2026",
-      "caseType": "RC",
-      "status": "Open",
-      "location": "North Hollywood, CA",
-      "region": "Region 31, Los Angeles, California",
-      "url": "https://www.nlrb.gov/case/31-RC-402040"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Blackwell Oil Company, Inc.",
-      "caseNumber": "27-CA-402047",
+      "caseName": "Starbucks Corporation",
+      "caseNumber": "03-CA-402039",
       "dateFiled": "12/23/2026",
       "caseType": "CA",
       "status": "Open",
-      "location": "Fairplay, CO",
-      "region": "Region 27, Denver, Colorado",
-      "url": "https://www.nlrb.gov/case/27-CA-402047"
+      "location": "Clifton Park, NY",
+      "region": "Region 03, Buffalo, New York",
+      "url": "https://www.nlrb.gov/case/03-CA-402039"
     },
     {
       "source": "nlrb",
       "sourceLabel": "NLRB",
-      "caseName": "Western States Regional Council of Carpenters",
-      "caseNumber": "27-CB-402049",
-      "dateFiled": "12/23/2026",
-      "caseType": "CB",
-      "status": "Open",
-      "location": "Denver, CO",
-      "region": "Region 27, Denver, Colorado",
-      "url": "https://www.nlrb.gov/case/27-CB-402049"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Long Beach Memorial Medical Center d/b/a MemorialCare Long Beach Medical Center and MemorialCare Miller Children's & Women's Hospital Long Beach",
-      "caseNumber": "21-CA-402044",
+      "caseName": "Alaska Regional Hospital",
+      "caseNumber": "19-CA-402052",
       "dateFiled": "12/23/2026",
       "caseType": "CA",
       "status": "Open",
-      "location": "Long Beach, CA",
-      "region": "Region 21, Los Angeles, California",
-      "url": "https://www.nlrb.gov/case/21-CA-402044"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Just Tires",
-      "caseNumber": "31-RC-402040",
-      "dateFiled": "12/23/2026",
-      "caseType": "RC",
-      "status": "Open",
-      "location": "North Hollywood, CA",
-      "region": "Region 31, Los Angeles, California",
-      "url": "https://www.nlrb.gov/case/31-RC-402040"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "UNITED STEEL, PAPER AND FORESTRY, RUBBER, MANUFACTURING, ENERGY, ALLIED INDUSTRIAL AND SERVICE WORKERS INTERNATIONAL UNION, ALF-CIO-CLC, LOCAL UNION NO. 1193 (Cargill Corn Milling, Inc.)",
-      "caseNumber": "09-CB-401977",
-      "dateFiled": "12/22/2026",
-      "caseType": "CB",
-      "status": "Open",
-      "location": "Dayton, OH",
-      "region": "Region 09, Cincinnati, Ohio",
-      "url": "https://www.nlrb.gov/case/09-CB-401977"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "National Postal Mail Handler Union (NPMHU) (United States Postal Service)",
-      "caseNumber": "12-CB-401983",
-      "dateFiled": "12/22/2026",
-      "caseType": "CB",
-      "status": "Open",
-      "location": "Tampa, FL",
-      "region": "Region 12, Tampa, Florida",
-      "url": "https://www.nlrb.gov/case/12-CB-401983"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Fullscript LLC",
-      "caseNumber": "14-CA-401990",
-      "dateFiled": "12/22/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Lenexa, KS",
-      "region": "Region 14, Saint Louis, Missouri",
-      "url": "https://www.nlrb.gov/case/14-CA-401990"
-    },
-    {
-      "source": "nlrb",
-      "sourceLabel": "NLRB",
-      "caseName": "Northwell- Forest Hills Hospital",
-      "caseNumber": "29-CA-401993",
-      "dateFiled": "12/22/2026",
-      "caseType": "CA",
-      "status": "Open",
-      "location": "Forest Hills, NY",
-      "region": "Region 29, Brooklyn, New York",
-      "url": "https://www.nlrb.gov/case/29-CA-401993"
+      "location": "Anchorage, AK",
+      "region": "Region 19, Seattle, Washington",
+      "url": "https://www.nlrb.gov/case/19-CA-402052"
     }
   ]
 }

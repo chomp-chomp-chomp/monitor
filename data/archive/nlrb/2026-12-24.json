@@ -141,5 +141,44 @@
     "region": "Region 29, Brooklyn, New York",
     "url": "https://www.nlrb.gov/case/29-CA-401993",
     "archivedAt": "2026-12-24T00:05:28.333Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Therapeutic Application Practice, LLC",
+    "caseNumber": "05-CA-402050",
+    "dateFiled": "12/23/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Midlothian, VA",
+    "region": "Region 05, Baltimore, Maryland",
+    "url": "https://www.nlrb.gov/case/05-CA-402050",
+    "archivedAt": "2026-12-24T04:02:55.572Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Starbucks Corporation",
+    "caseNumber": "03-CA-402039",
+    "dateFiled": "12/23/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Clifton Park, NY",
+    "region": "Region 03, Buffalo, New York",
+    "url": "https://www.nlrb.gov/case/03-CA-402039",
+    "archivedAt": "2026-12-24T04:02:55.572Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Alaska Regional Hospital",
+    "caseNumber": "19-CA-402052",
+    "dateFiled": "12/23/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Anchorage, AK",
+    "region": "Region 19, Seattle, Washington",
+    "url": "https://www.nlrb.gov/case/19-CA-402052",
+    "archivedAt": "2026-12-24T04:02:55.572Z"
   }
 ]
