@@ -24,11 +24,17 @@ hours (6x/day) and, for each registered source:
    with a "view more" link to the last 100) so there's always something to
    look at even on a quiet run. All displayed timestamps are in US Eastern
    time.
-5. Sends **one** email (via [Resend](https://resend.com)) only if at least
+5. Rebuilds a consolidated, fetchable JSON index at
+   `docs/search-index/<source>.json` — every archived record for that
+   source flattened into one array (newest first), plus `earliestArchivedDate`
+   and `sourceUrl`. Meant for external consumers (e.g. a search page on
+   another site) that want the whole dataset in one request instead of
+   walking per-day archive files themselves.
+6. Sends **one** email (via [Resend](https://resend.com)) only if at least
    one source has new filings — quiet runs send nothing. The email has a
    readable HTML table, a CSV attachment of the new rows, and links back to
    both the source's public report page and the dashboard.
-6. Commits and pushes the changed `data/` and `docs/` files back to the
+7. Commits and pushes the changed `data/` and `docs/` files back to the
    branch the workflow ran on.
 
 If a source's fetch fails (network error, or the page's structure changed
