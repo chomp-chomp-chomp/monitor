@@ -30,11 +30,19 @@ hours (6x/day) and, for each registered source:
    and `sourceUrl`. Meant for external consumers (e.g. a search page on
    another site) that want the whole dataset in one request instead of
    walking per-day archive files themselves.
-6. Sends **one** email (via [Resend](https://resend.com)) only if at least
+6. Rebuilds a rolling 7-day digest at `docs/digest/<source>.json` —
+   everything archived in the trailing week, plus a count by case type.
+   Recomputed every run (not just once a week), so "weekly" describes the
+   window, not the update cadence — it's never more than one run-cycle
+   stale. Public and fetchable, same as the search index; this is what
+   `chom.ps/filings/nlrb` uses for its "this week" summary instead of
+   depending on a claude.ai artifact (those require a Claude account to
+   view even when "shared publicly" — there's no truly anonymous view).
+7. Sends **one** email (via [Resend](https://resend.com)) only if at least
    one source has new filings — quiet runs send nothing. The email has a
    readable HTML table, a CSV attachment of the new rows, and links back to
    both the source's public report page and the dashboard.
-7. Commits and pushes the changed `data/` and `docs/` files back to the
+8. Commits and pushes the changed `data/` and `docs/` files back to the
    branch the workflow ran on.
 
 If a source's fetch fails (network error, or the page's structure changed
