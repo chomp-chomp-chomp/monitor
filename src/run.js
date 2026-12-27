@@ -5,6 +5,7 @@ import { appendToArchive, getRecentRecords } from './core/archive.js';
 import { saveLatest } from './core/latest.js';
 import { generateDashboard, generateArchivePages, generateRecentPage } from './core/dashboard.js';
 import { buildSearchIndex } from './core/searchIndex.js';
+import { buildWeeklyDigest } from './core/digest.js';
 import { sendNewFilingsEmail, sendFailureEmail } from './core/email.js';
 
 const RECENT_RECORDS_LIMIT = 100;
@@ -95,6 +96,7 @@ async function main() {
     recentBySource[r.source.id] = recent;
     await generateRecentPage(r.source.id, r.source.label, recent);
     await buildSearchIndex(r.source.id, r.source.label, r.source.sourceUrl);
+    await buildWeeklyDigest(r.source.id, r.source.label, r.source.sourceUrl);
   }
   await generateDashboard(
     sources.map((s) => ({ id: s.id, label: s.label })),
