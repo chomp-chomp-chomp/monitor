@@ -81,9 +81,10 @@ Add these under Settings → Secrets and variables → Actions:
 
 Optionally, add a repository **variable** (Settings → Secrets and variables →
 Actions → Variables tab, not Secrets — it's not sensitive) named
-`DASHBOARD_URL` if your Pages URL differs from the default baked into the
-workflow (`https://chomp-chomp-chomp.github.io/monitor/`). It's only used to
-build the "View dashboard" link in notification emails.
+`DASHBOARD_URL` if you want notification emails' "View the live dashboard"
+button to point somewhere other than the default
+(`https://chom.ps/filings/nlrb/`, the public, branded page this data feeds —
+see the `chomp-chomp-chomp/chomp` repo).
 
 ### 2. GitHub Pages
 
