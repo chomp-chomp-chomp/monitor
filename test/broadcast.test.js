@@ -128,7 +128,7 @@ test('new filings produce a broadcast with the unsubscribe tag and no stray addr
     const draft = JSON.parse(await readFile(path.join(root, 'broadcast.json'), 'utf8'));
     assert.equal(draft.segment_id, 'fake-segment-id');
     assert.equal(draft.send, true); // create-and-send in one call
-    assert.equal(draft.from, 'from@example.test'); // falls back to NOTIFY_EMAIL_FROM
+    assert.equal(draft.from, 'NLRB Filings <from@example.test>'); // falls back to NOTIFY_EMAIL_FROM, display name overridden
     assert.match(draft.subject, /2 new filings/);
     assert.ok(draft.html.includes('{{{RESEND_UNSUBSCRIBE_URL}}}'), 'broadcast HTML must include the unsubscribe merge tag');
     assert.ok(!draft.html.includes('to@example.test'), 'broadcast body must not contain the owner\'s notify address');

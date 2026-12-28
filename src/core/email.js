@@ -1,5 +1,5 @@
 import { toCsv } from './csv.js';
-import { BRAND, escapeHtml, emailShell, dashboardButtonHtml, recordsTableHtml, base64, sendViaResend } from './emailTheme.js';
+import { BRAND, escapeHtml, emailShell, dashboardButtonHtml, recordsTableHtml, base64, sendViaResend, formatFromAddress } from './emailTheme.js';
 
 const CSV_COLUMNS = [
   { header: 'Case Name', key: 'caseName' },
@@ -57,7 +57,7 @@ export async function sendNewFilingsEmail(groups, env) {
 
   await sendViaResend({
     apiKey: RESEND_API_KEY,
-    from: NOTIFY_EMAIL_FROM,
+    from: formatFromAddress(NOTIFY_EMAIL_FROM, 'NLRB Filings'),
     to: NOTIFY_EMAIL_TO,
     subject: `${totalNew} new filing${totalNew === 1 ? '' : 's'} — ${sourceNames}`,
     html: buildNewFilingsHtml(groups, DASHBOARD_URL),
@@ -91,7 +91,7 @@ export async function sendFailureEmail(failures, env) {
 
   await sendViaResend({
     apiKey: RESEND_API_KEY,
-    from: NOTIFY_EMAIL_FROM,
+    from: formatFromAddress(NOTIFY_EMAIL_FROM, 'NLRB Filings'),
     to: NOTIFY_EMAIL_TO,
     subject: `Filings monitor: fetch failed (${failures.map((f) => f.sourceLabel).join(', ')})`,
     html: emailShell(inner, failures.map((f) => f.sourceLabel)),

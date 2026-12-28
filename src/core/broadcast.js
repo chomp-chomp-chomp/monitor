@@ -1,4 +1,4 @@
-import { BRAND, escapeHtml, emailShell, dashboardButtonHtml, recordsTableHtml, titleLabelFor } from './emailTheme.js';
+import { BRAND, escapeHtml, emailShell, dashboardButtonHtml, recordsTableHtml, titleLabelFor, formatFromAddress } from './emailTheme.js';
 
 /**
  * Verified against Resend's own docs (a user-provided llms-full.txt export,
@@ -109,7 +109,7 @@ export async function sendBroadcast(records, env) {
       'Missing RESEND_BROADCAST_API_KEY or RESEND_BROADCAST_SEGMENT_ID environment variables'
     );
   }
-  const from = RESEND_BROADCAST_FROM || NOTIFY_EMAIL_FROM;
+  const from = formatFromAddress(RESEND_BROADCAST_FROM || NOTIFY_EMAIL_FROM, 'NLRB Filings');
   if (!from) {
     throw new Error(
       'Missing RESEND_BROADCAST_FROM (or NOTIFY_EMAIL_FROM as a fallback) environment variable'

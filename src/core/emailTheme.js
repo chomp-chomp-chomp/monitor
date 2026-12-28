@@ -1,13 +1,12 @@
 // Shared visual system for all outbound email from this pipeline — the
 // personal/failure notifications (core/email.js) and the subscriber
 // broadcast (core/broadcast.js) should look like the same product, not
-// drift apart. Mirrors chom.ps's brand: Inter + an email-safe fallback
-// stack, and the site's accent red. Email clients vary wildly in CSS
-// support, so this stays to inline styles and a light theme rather than
-// trying to replicate the site's dark-mode variant.
+// drift apart. Calibri leads the font stack (a real font most email
+// clients, including Outlook, already have installed) with system-font
+// fallbacks for anything that doesn't.
 
 export const BRAND = {
-  fontStack: "'Inter',-apple-system,'Segoe UI',Roboto,'Source Sans 3',Arial,sans-serif",
+  fontStack: "Calibri,'Segoe UI',Roboto,Arial,sans-serif",
   accent: '#e73b42',
   text: '#353535',
   textMuted: '#7d7d7d',
@@ -15,6 +14,20 @@ export const BRAND = {
   bg: '#f5f5f5',
   panelBg: '#fdfdfd',
 };
+
+/**
+ * Overrides whatever display name is baked into a configured from-address
+ * (e.g. a secret set to "Monitor <onboarding@resend.dev>") with a fixed
+ * one, keeping only the actual email address. Lets the sender name stay
+ * consistent regardless of how the underlying secret happens to be
+ * formatted.
+ */
+export function formatFromAddress(raw, displayName) {
+  if (!raw) return raw;
+  const match = raw.match(/<([^>]+)>/);
+  const email = match ? match[1] : raw.trim();
+  return `${displayName} <${email}>`;
+}
 
 export function escapeHtml(value) {
   return String(value ?? '')
