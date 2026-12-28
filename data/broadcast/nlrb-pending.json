@@ -1,14 +1,1 @@
-[
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "TEST — delivery check, safe to ignore",
-    "caseNumber": "00-TEST-000001",
-    "dateFiled": "01/01/2000",
-    "caseType": "TEST",
-    "status": "Test",
-    "location": "Nowhere, XX",
-    "region": "Test Region",
-    "url": "https://chom.ps/filings/nlrb/"
-  }
-]
+[]
