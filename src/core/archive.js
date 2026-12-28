@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { uniqueCases } from './records.js';
 
 const ARCHIVE_DIR = path.resolve('data/archive');
 
@@ -27,10 +28,10 @@ export async function appendToArchive(sourceId, newRecords, { runAt = new Date()
   }
 
   const seenInFile = new Set(existing.map((r) => r.caseNumber));
-  const toAdd = newRecords
-    .filter((r) => !seenInFile.has(r.caseNumber))
+  const toAdd = uniqueCases(newRecords, seenInFile)
     .map((r) => ({ ...r, archivedAt: runAt.toISOString() }));
 
+  if (toAdd.length === 0) return;
   const combined = [...existing, ...toAdd];
   await writeFile(filePath, JSON.stringify(combined, null, 2) + '\n', 'utf8');
 }
@@ -51,13 +52,19 @@ export async function getRecentRecords(sourceId, limit) {
   }
 
   const collected = [];
+  const seen = new Set();
   for (const file of files) {
     if (collected.length >= limit) break;
     const raw = await readFile(path.join(sourceDir, file), 'utf8');
     const dayRecords = JSON.parse(raw);
     // Within a day, newest-archived-first.
     dayRecords.sort((a, b) => (b.archivedAt ?? '').localeCompare(a.archivedAt ?? ''));
-    collected.push(...dayRecords);
+    for (const record of dayRecords) {
+      if (seen.has(record.caseNumber)) continue;
+      seen.add(record.caseNumber);
+      collected.push(record);
+      if (collected.length >= limit) break;
+    }
   }
 
   return collected.slice(0, limit);

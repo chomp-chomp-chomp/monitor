@@ -1,5 +1,6 @@
 import { appendFile } from 'node:fs/promises';
 import { sources } from './sources/index.js';
+import { uniqueCases } from './core/records.js';
 import { loadLedger, saveLedger } from './core/ledger.js';
 import { appendToArchive, getRecentRecords } from './core/archive.js';
 import { saveLatest } from './core/latest.js';
@@ -24,7 +25,9 @@ async function runSource(source) {
 
   let rows;
   try {
-    rows = await source.fetchFilings({ seenCaseNumbers });
+    // Pagination can return the same new case more than once. Deduplicate
+    // before bootstrap, ledger diffing, archive writes and notifications.
+    rows = uniqueCases(await source.fetchFilings({ seenCaseNumbers }));
   } catch (err) {
     await saveLatest(source.id, {
       ok: false,

@@ -5,7 +5,8 @@
   "description": "Polls public regulator filings reports and reports what's new.",
   "type": "module",
   "scripts": {
-    "start": "node src/run.js"
+    "start": "node src/run.js",
+    "test": "node --test"
   },
   "dependencies": {
     "cheerio": "^1.0.0"

@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { uniqueCases } from './records.js';
 
 const ARCHIVE_DIR = path.resolve('data/archive');
 const DOCS_DIR = path.resolve('docs');
@@ -7,7 +8,7 @@ const DIGEST_WINDOW_DAYS = 7;
 
 /**
  * Builds a rolling "last 7 days" digest for a source: total count, a
- * breakdown by case type, and the records themselves (newest first).
+ * breakdown by case type, and unique cases (newest first).
  * Recomputed every run (not just once a week) so it's never more than one
  * run-cycle stale — "weekly" describes the window, not the update cadence.
  * Written to docs/digest/<sourceId>.json.
@@ -28,7 +29,7 @@ export async function buildWeeklyDigest(sourceId, sourceLabel, sourceUrl) {
   const periodStartDay = periodStart.toISOString().slice(0, 10);
   const relevantFiles = files.filter((f) => f.replace('.json', '') >= periodStartDay);
 
-  const records = [];
+  let records = [];
   for (const file of relevantFiles) {
     const raw = await readFile(path.join(sourceDir, file), 'utf8');
     const dayRecords = JSON.parse(raw);
@@ -39,6 +40,7 @@ export async function buildWeeklyDigest(sourceId, sourceLabel, sourceUrl) {
     }
   }
   records.sort((a, b) => (b.archivedAt ?? '').localeCompare(a.archivedAt ?? ''));
+  records = uniqueCases(records);
 
   const byCaseType = {};
   for (const r of records) {
