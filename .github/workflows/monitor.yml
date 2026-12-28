@@ -37,6 +37,14 @@ jobs:
           NOTIFY_EMAIL_TO: ${{ secrets.NOTIFY_EMAIL_TO }}
           NOTIFY_EMAIL_FROM: ${{ secrets.NOTIFY_EMAIL_FROM }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL || 'https://chom.ps/filings/nlrb/' }}
+          # Subscriber broadcast (opt-in, see README "Subscriber broadcasts").
+          # Unset/false by default — leaving these unset keeps this feature
+          # fully inert, with no behavior change to the above.
+          BROADCAST_ENABLED: ${{ vars.BROADCAST_ENABLED }}
+          BROADCAST_DRY_RUN: ${{ vars.BROADCAST_DRY_RUN }}
+          RESEND_BROADCAST_API_KEY: ${{ secrets.RESEND_BROADCAST_API_KEY }}
+          RESEND_BROADCAST_AUDIENCE_ID: ${{ vars.RESEND_BROADCAST_AUDIENCE_ID }}
+          RESEND_BROADCAST_FROM: ${{ secrets.RESEND_BROADCAST_FROM }}
         run: npm start
 
       - name: Commit and push updated data/dashboard
