@@ -24,7 +24,6 @@ const BRAND = {
   border: '#e0e0e0',
   bg: '#f5f5f5',
   panelBg: '#fdfdfd',
-  logoUrl: 'https://res.cloudinary.com/dlqfyv1qj/image/upload/v1766535183/IMG_3432_w3bid3.png',
 };
 
 function escapeHtml(value) {
@@ -36,10 +35,20 @@ function escapeHtml(value) {
 }
 
 /**
- * Wraps inner content in the shared chom.ps-branded shell: logo header,
- * white panel, and a footer matching the site's.
+ * "Chomp X NLRB", "Chomp X SEC & NLRB", etc. — framed as a specific
+ * collaboration/release rather than site-wide branding, so adding another
+ * source later is just another "Chomp X ___".
  */
-function emailShell(innerHtml) {
+function titleLabelFor(sourceLabels) {
+  const unique = Array.from(new Set(sourceLabels));
+  return unique.length === 1 ? unique[0] : unique.join(' & ');
+}
+
+/**
+ * Wraps inner content in the shared chom.ps-branded shell: a "Chomp × ___"
+ * title, white panel, and a footer matching the site's.
+ */
+function emailShell(innerHtml, sourceLabels) {
   return `<!doctype html>
 <html>
 <head>
@@ -49,18 +58,16 @@ function emailShell(innerHtml) {
 <body style="margin:0;padding:0;background-color:${BRAND.bg};font-family:${BRAND.fontStack};">
   <div style="max-width:600px;margin:0 auto;padding:24px 12px;">
     <div style="background-color:${BRAND.panelBg};border:1px solid ${BRAND.border};border-radius:12px;overflow:hidden;">
-      <div style="padding:20px 28px;text-align:center;border-bottom:1px solid ${BRAND.border};">
-        <img src="${BRAND.logoUrl}" alt="Chomp Chomp" width="36" height="36" style="border-radius:8px;vertical-align:middle;display:inline-block;">
-        <span style="vertical-align:middle;display:inline-block;margin-left:10px;font-size:17px;font-weight:600;color:${BRAND.accent};">Chomp Chomp</span>
+      <div style="padding:24px 28px 16px;text-align:center;border-bottom:1px solid ${BRAND.border};">
+        <h1 style="margin:0 0 4px;font-size:20px;font-weight:600;color:${BRAND.text};">Chomp X ${escapeHtml(titleLabelFor(sourceLabels))}</h1>
+        <p style="margin:0;font-size:13px;color:${BRAND.textMuted};">A Filings Monitor &middot; Baked by Chomp Editions</p>
       </div>
       <div style="padding:24px 28px;">
         ${innerHtml}
       </div>
       <div style="padding:18px 28px;border-top:1px solid ${BRAND.border};text-align:center;font-size:12px;color:${BRAND.textMuted};">
         <p style="margin:0 0 8px;">
-          <a href="mailto:hey@chompchomp.cc" style="color:${BRAND.accent};text-decoration:none;">hey@chompchomp.cc</a>
-          &middot;
-          <a href="https://chompchomp.cc" style="color:${BRAND.accent};text-decoration:none;">chomp chomp: recipes &amp; rituals</a>
+          <a href="mailto:filings@chom.ps" style="color:${BRAND.accent};text-decoration:none;">filings@chom.ps</a>
         </p>
         <p style="margin:0;">&copy; ${new Date().getFullYear()} Chomp Chomp</p>
       </div>
@@ -73,7 +80,9 @@ function emailShell(innerHtml) {
 function dashboardButtonHtml(dashboardUrl) {
   if (!dashboardUrl) return '';
   return `
-    <a href="${escapeHtml(dashboardUrl)}" style="display:block;text-align:center;background-color:${BRAND.accent};color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 20px;border-radius:8px;margin-bottom:24px;">View the live dashboard &rarr;</a>`;
+    <p style="text-align:center;margin:0 0 20px;">
+      <a href="${escapeHtml(dashboardUrl)}" style="display:inline-block;border:1px solid ${BRAND.accent};color:${BRAND.accent};text-decoration:none;font-weight:500;font-size:13px;padding:8px 16px;border-radius:6px;">View the dashboard &rarr;</a>
+    </p>`;
 }
 
 function recordsTableHtml(records) {
@@ -118,12 +127,11 @@ function buildNewFilingsHtml(groups, dashboardUrl) {
     .join('');
 
   const inner = `
-    <h1 style="margin:0 0 4px;font-size:22px;font-weight:600;color:${BRAND.accent};">NLRB Filings</h1>
     <p style="margin:0 0 20px;font-size:14px;color:${BRAND.textMuted};">${totalNew} new filing${totalNew === 1 ? '' : 's'} across ${escapeHtml(sourceNames)}</p>
     ${dashboardButtonHtml(dashboardUrl)}
     ${sections}`;
 
-  return emailShell(inner);
+  return emailShell(inner, groups.map((g) => g.sourceLabel));
 }
 
 function base64(str) {
@@ -189,7 +197,7 @@ export async function sendFailureEmail(failures, env) {
   }
 
   const inner = `
-    <h1 style="margin:0 0 16px;font-size:20px;font-weight:600;color:${BRAND.accent};">Filings monitor: fetch failed</h1>
+    <p style="margin:0 0 4px;font-size:15px;font-weight:600;color:${BRAND.accent};">Fetch failed</p>
     <p style="margin:0 0 16px;font-size:14px;color:${BRAND.text};">
       The filings monitor failed to check ${failures.length} source${failures.length === 1 ? '' : 's'} during this run.
       No archive or ledger data was changed for the affected source${failures.length === 1 ? '' : 's'}, so nothing was lost.
@@ -204,6 +212,6 @@ export async function sendFailureEmail(failures, env) {
     from: NOTIFY_EMAIL_FROM,
     to: NOTIFY_EMAIL_TO,
     subject: `Filings monitor: fetch failed (${failures.map((f) => f.sourceLabel).join(', ')})`,
-    html: emailShell(inner),
+    html: emailShell(inner, failures.map((f) => f.sourceLabel)),
   });
 }
