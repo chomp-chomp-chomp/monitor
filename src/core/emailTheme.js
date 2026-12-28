@@ -77,7 +77,7 @@ export function emailShell(innerHtml, sourceLabels, options = {}) {
       <div style="padding:24px 28px 16px;text-align:center;border-bottom:1px solid ${BRAND.border};">
         <h1 style="margin:0 0 4px;font-size:20px;font-weight:600;color:${BRAND.text};">Chomp X ${escapeHtml(titleLabelFor(sourceLabels))}</h1>
         <p style="margin:0 0 2px;font-size:13px;color:${BRAND.text};">A Filings Monitor</p>
-        <p style="margin:0;font-size:13px;color:${BRAND.textMuted};font-style:italic;">Monitored by Chomp Editions</p>
+        <p style="margin:0;font-size:13px;color:${BRAND.textMuted};font-style:italic;">A Chomp Editions recipe</p>
       </div>
       <div style="padding:24px 28px;">
         ${innerHtml}
