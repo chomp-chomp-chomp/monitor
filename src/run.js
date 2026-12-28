@@ -4,9 +4,8 @@ import { uniqueCases } from './core/records.js';
 import { loadLedger, saveLedger } from './core/ledger.js';
 import { appendToArchive, getRecentRecords } from './core/archive.js';
 import { saveLatest } from './core/latest.js';
-import { generateDashboard, generateArchivePages, generateRecentPage } from './core/dashboard.js';
-import { buildSearchIndex } from './core/searchIndex.js';
-import { buildWeeklyDigest } from './core/digest.js';
+import { generateArchivePages } from './core/dashboard.js';
+import { regenerateViews } from './core/views.js';
 import { sendNewFilingsEmail, sendFailureEmail } from './core/email.js';
 import { sendBroadcast } from './core/broadcast.js';
 import { loadPending, savePending, clearPending } from './core/broadcastQueue.js';
@@ -135,18 +134,9 @@ async function main() {
     latestBySource[r.source.id] = r.ok
       ? { ok: true, checkedAt: r.checkedAt, records: r.newRecords }
       : { ok: false, checkedAt: r.checkedAt, error: r.error };
-
-    const recent = await getRecentRecords(r.source.id, RECENT_RECORDS_LIMIT);
-    recentBySource[r.source.id] = recent;
-    await generateRecentPage(r.source.id, r.source.label, recent);
-    await buildSearchIndex(r.source.id, r.source.label, r.source.sourceUrl);
-    await buildWeeklyDigest(r.source.id, r.source.label, r.source.sourceUrl);
+    recentBySource[r.source.id] = await getRecentRecords(r.source.id, RECENT_RECORDS_LIMIT);
   }
-  await generateDashboard(
-    sources.map((s) => ({ id: s.id, label: s.label })),
-    latestBySource,
-    recentBySource
-  );
+  await regenerateViews(latestBySource, recentBySource);
 
   const emailGroups = results
     .filter((r) => r.ok && r.newRecords.length > 0)

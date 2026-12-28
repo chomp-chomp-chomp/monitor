@@ -48,7 +48,18 @@ hours (6x/day) and, for each registered source:
    readable HTML table, a CSV attachment of the new rows, and links back to
    both the source's public report page and the dashboard.
 8. Commits and pushes the changed `data/` and `docs/` files back to the
-   branch the workflow ran on.
+   branch the workflow ran on. If another run has pushed in between (two
+   runs close together, or a manual re-run racing the schedule), a plain
+   `git pull --rebase` isn't safe here — the generated files differ on
+   nearly every line between any two runs, so it hits real conflicts. Instead
+   the push step falls back to `scripts/reconcile-push-conflict.mjs`, which
+   merges the two runs' ledger and archive entries (append-only data, so
+   nothing is dropped — whichever case either run saw survives), keeps this
+   run's own broadcast pending-queue state (not append-only — a successful
+   send clears it, so blindly unioning it back in would resend something
+   already sent), and regenerates the dashboard/search-index/digest from
+   that merged state before retrying the push.
+
 
 If a source's fetch fails (network error, or the page's structure changed
 enough that the parser can't find the filings table), that source's ledger
