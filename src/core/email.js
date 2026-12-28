@@ -60,7 +60,8 @@ function emailShell(innerHtml, sourceLabels) {
     <div style="background-color:${BRAND.panelBg};border:1px solid ${BRAND.border};border-radius:12px;overflow:hidden;">
       <div style="padding:24px 28px 16px;text-align:center;border-bottom:1px solid ${BRAND.border};">
         <h1 style="margin:0 0 4px;font-size:20px;font-weight:600;color:${BRAND.text};">Chomp X ${escapeHtml(titleLabelFor(sourceLabels))}</h1>
-        <p style="margin:0;font-size:13px;color:${BRAND.textMuted};">A Filings Monitor &middot; Baked by Chomp Editions</p>
+        <p style="margin:0 0 2px;font-size:13px;color:${BRAND.text};">A Filings Monitor</p>
+        <p style="margin:0;font-size:13px;color:${BRAND.textMuted};font-style:italic;">Baked by Chomp Editions</p>
       </div>
       <div style="padding:24px 28px;">
         ${innerHtml}
@@ -80,7 +81,7 @@ function emailShell(innerHtml, sourceLabels) {
 function dashboardButtonHtml(dashboardUrl) {
   if (!dashboardUrl) return '';
   return `
-    <p style="text-align:center;margin:0 0 20px;">
+    <p style="text-align:left;margin:0 0 20px;">
       <a href="${escapeHtml(dashboardUrl)}" style="display:inline-block;border:1px solid ${BRAND.accent};color:${BRAND.accent};text-decoration:none;font-weight:500;font-size:13px;padding:8px 16px;border-radius:6px;">View the dashboard &rarr;</a>
     </p>`;
 }
