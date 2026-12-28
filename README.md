@@ -136,6 +136,94 @@ To add a source:
 Nothing else changes — diffing, archiving, the dashboard, and email all
 pick it up automatically.
 
+## Subscriber broadcasts (optional, opt-in)
+
+Separate from the personal email above, the monitor can also notify a
+curated list of subscribers via [Resend
+Broadcasts](https://resend.com/docs) — a different Resend feature from the
+transactional `/emails` API the personal notification uses. This is
+**off by default** and requires explicit configuration to do anything at
+all; leaving it unconfigured is identical to it not existing.
+
+> **⚠️ Unverified against live Resend docs.** The Broadcasts/Audiences API
+> shapes in `src/core/broadcast.js` were written from training-era
+> knowledge — this development environment had no network path to
+> resend.com to confirm them against current documentation. Before setting
+> `BROADCAST_ENABLED=true` for real, verify: the two-step draft-then-send
+> shape (`POST /broadcasts`, then `POST /broadcasts/:id/send`) and its field
+> names; the unsubscribe merge-tag syntax (`{{{RESEND_UNSUBSCRIBE_URL}}}`)
+> and whether it's required or just recommended; and whether your API key
+> needs "Full access" rather than "Sending access only" for Audiences and
+> Broadcasts. The dry-run and one-person-test-audience steps below exist
+> specifically so a wrong assumption here surfaces as a loud, safe error
+> instead of a silent failure or a real send to the wrong people.
+
+### What it sends
+
+A single HTML email per run with new filings since the last successful
+broadcast (not necessarily since the last run — see "Reliability" below):
+a table linking to each case's official NLRB page, a link to the chom.ps
+dashboard, and Resend's unsubscribe link. No CSV attachment, and no
+subscriber or owner email address ever appears in the body — the
+recipient list lives entirely in Resend's Audience, which this code never
+reads.
+
+### Configuration
+
+Nothing is auto-created. You create the Audience by hand once in the
+Resend dashboard (name it **NLRB Filing Alerts**, or whatever you like —
+the name itself isn't read by this code, only its ID is), then add:
+
+| Type | Name | Purpose |
+|---|---|---|
+| Secret | `RESEND_BROADCAST_API_KEY` | A **separate** Resend API key from the personal `RESEND_API_KEY`, scoped to this feature. |
+| Secret | `RESEND_BROADCAST_FROM` | Optional. Sender address for broadcasts; falls back to `NOTIFY_EMAIL_FROM` if unset. |
+| Variable | `RESEND_BROADCAST_AUDIENCE_ID` | The Audience's ID from the Resend dashboard. |
+| Variable | `BROADCAST_ENABLED` | Must be the literal string `true` to send anything at all. Unset/anything else = fully inert. |
+| Variable | `BROADCAST_DRY_RUN` | `true` to compute and log what *would* be sent (subject, recipient-count-equivalent, record count) without making any network call. |
+
+### Safe testing procedure
+
+1. Set `BROADCAST_ENABLED=true` and `BROADCAST_DRY_RUN=true`. Run the
+   workflow manually and check the job summary / logs for a `[broadcast]
+   DRY RUN` line with the content you'd expect. No email is sent and no
+   state changes.
+2. Create a **second, temporary** Resend Audience with just your own email
+   in it. Point `RESEND_BROADCAST_AUDIENCE_ID` at that one, set
+   `BROADCAST_DRY_RUN=false`, and run the workflow manually (ideally when
+   there's a real new filing, or temporarily edit the ledger to manufacture
+   one). Confirm you receive it, the unsubscribe link works, and nothing
+   looks wrong.
+3. Only then point `RESEND_BROADCAST_AUDIENCE_ID` at the real "NLRB Filing
+   Alerts" audience.
+
+For the initial 50-person cap: Phase 1 doesn't manage the subscriber list
+programmatically at all. You add approved contacts to the Audience by
+hand in Resend's dashboard, which also shows you the current contact
+count, delivery stats per broadcast, and who's unsubscribed — no separate
+tooling needed for that.
+
+### Reliability
+
+A broadcast send can fail (API error, quota, bad config) independently of
+everything else in the pipeline. When it does, the run is marked failed
+(visible in the Actions tab) but the personal email and all the public
+data files are completely unaffected — failures here never touch
+`sendFailureEmail` or the ledger. The filings that were due for that
+failed broadcast are written to `data/broadcast/<source>-pending.json`
+and retried on the *next* run, merged with whatever's newly new then,
+however many runs that takes — they're only cleared once a send actually
+succeeds. This matters because the ledger (what counts as "new") advances
+regardless of whether the broadcast succeeded, so without this queue a
+failed send's filings would never be offered again.
+
+### Rollback
+
+Set `BROADCAST_ENABLED` to anything other than `true` (or delete the
+variable). Nothing else needs to change — there's no schema migration or
+workflow restructuring to undo, since this feature is purely additive and
+gated behind that one switch.
+
 ## Local development
 
 ```bash
