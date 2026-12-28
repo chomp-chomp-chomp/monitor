@@ -80,32 +80,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "International Longshoremen’s Association Local 1423",
-    "caseNumber": "12-CB-395211",
-    "dateFiled": "09/17/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Brunswick, GA",
-    "region": "Region 12, Tampa, Florida",
-    "url": "https://www.nlrb.gov/case/12-CB-395211",
-    "archivedAt": "2026-09-21T12:05:25.993Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Trudy’s Hallmark",
-    "caseNumber": "27-CA-395214",
-    "dateFiled": "09/17/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Fort Collins, CO",
-    "region": "Region 27, Denver, Colorado",
-    "url": "https://www.nlrb.gov/case/27-CA-395214",
-    "archivedAt": "2026-09-21T12:05:25.993Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Walt Disney Parks and Resorts, Inc. d/b/a Disney's Grand Californian Hotel",
     "caseNumber": "21-CA-395210",
     "dateFiled": "09/17/2026",
@@ -959,19 +933,6 @@
     "location": "Columbus, OH",
     "region": "Region 09, Cincinnati, Ohio",
     "url": "https://www.nlrb.gov/case/09-CA-395275",
-    "archivedAt": "2026-09-21T20:03:50.044Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "SEVITA HEALTH LIVING COMMUNITIES WEST VIRGINIA",
-    "caseNumber": "09-CA-395277",
-    "dateFiled": "09/17/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Huntington, WV",
-    "region": "Region 09, Cincinnati, Ohio",
-    "url": "https://www.nlrb.gov/case/09-CA-395277",
     "archivedAt": "2026-09-21T20:03:50.044Z"
   },
   {

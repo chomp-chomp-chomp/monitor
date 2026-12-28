@@ -353,19 +353,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Starbucks Corporation",
-    "caseNumber": "29-RC-401666",
-    "dateFiled": "12/17/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "Baldwin, NY",
-    "region": "Region 29, Brooklyn, New York",
-    "url": "https://www.nlrb.gov/case/29-RC-401666",
-    "archivedAt": "2026-12-19T00:05:13.323Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "United States Postal Service",
     "caseNumber": "25-CA-401719",
     "dateFiled": "12/17/2026",

@@ -470,19 +470,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "ABF Freight Systems, Inc.",
-    "caseNumber": "31-CA-400280",
-    "dateFiled": "11/30/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Fontana, CA",
-    "region": "Region 31, Los Angeles, California",
-    "url": "https://www.nlrb.gov/case/31-CA-400280",
-    "archivedAt": "2026-12-02T16:03:45.392Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "United States Postal Service",
     "caseNumber": "32-CA-400272",
     "dateFiled": "11/30/2026",

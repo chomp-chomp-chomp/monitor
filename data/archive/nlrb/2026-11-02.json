@@ -483,19 +483,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Ace Parking",
-    "caseNumber": "13-CA-398290",
-    "dateFiled": "11/02/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Chicago, IL",
-    "region": "Region 13, Chicago, Illinois",
-    "url": "https://www.nlrb.gov/case/13-CA-398290",
-    "archivedAt": "2026-11-02T20:02:03.511Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Unite Here Local 11 (Levy Restaurants at Crypto.com Arena)",
     "caseNumber": "21-CB-398291",
     "dateFiled": "11/02/2026",

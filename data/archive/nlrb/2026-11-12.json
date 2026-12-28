@@ -509,32 +509,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "NeighborHealth and Medix Healthcare, as joint employers",
-    "caseNumber": "01-CA-399027",
-    "dateFiled": "11/10/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Boston, MA",
-    "region": "Region 01, Boston, Massachusetts",
-    "url": "https://www.nlrb.gov/case/01-CA-399027",
-    "archivedAt": "2026-11-12T20:02:39.111Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Runergy Alabama Inc.",
-    "caseNumber": "10-CA-399028",
-    "dateFiled": "11/10/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Huntsville, AL",
-    "region": "Region 10, Atlanta, Georgia",
-    "url": "https://www.nlrb.gov/case/10-CA-399028",
-    "archivedAt": "2026-11-12T20:02:39.111Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "WE Soda",
     "caseNumber": "27-CA-399038",
     "dateFiled": "11/10/2026",

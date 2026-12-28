@@ -288,32 +288,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "United Natural Foods Inc.",
-    "caseNumber": "10-CA-392001",
-    "dateFiled": "07/31/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Atlanta, GA",
-    "region": "Region 10, Atlanta, Georgia",
-    "url": "https://www.nlrb.gov/case/10-CA-392001",
-    "archivedAt": "2026-08-03T16:46:53.227Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "United States Postal Service",
-    "caseNumber": "05-CA-391998",
-    "dateFiled": "07/31/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Dulles, VA",
-    "region": "Region 05, Baltimore, Maryland",
-    "url": "https://www.nlrb.gov/case/05-CA-391998",
-    "archivedAt": "2026-08-03T16:46:53.227Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "United States Postal Service",
     "caseNumber": "10-CA-392007",
     "dateFiled": "07/31/2026",

@@ -41,8 +41,8 @@ hours (6x/day) and, for each registered source:
    `chom.ps/filings/nlrb` uses for its "this week" summary instead of
    depending on a claude.ai artifact (those require a Claude account to
    view even when "shared publicly" — there's no truly anonymous view).
-   Historical daily archive files remain unchanged; duplicate rows already
-   in them are excluded from the search index, digest and recently-seen view.
+   The search index, digest and recently-seen view also defensively deduplicate
+   archived records by case number.
 7. Sends **one** email (via [Resend](https://resend.com)) only if at least
    one source has new filings — quiet runs send nothing. The email has a
    readable HTML table, a CSV attachment of the new rows, and links back to

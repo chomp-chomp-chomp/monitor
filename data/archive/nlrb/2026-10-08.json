@@ -639,19 +639,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Republic Services",
-    "caseNumber": "19-RC-396622",
-    "dateFiled": "10/07/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "Post Falls, ID",
-    "region": "Region 19, Seattle, Washington",
-    "url": "https://www.nlrb.gov/case/19-RC-396622",
-    "archivedAt": "2026-10-08T20:04:17.414Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Allied Building Service",
     "caseNumber": "07-RC-396652",
     "dateFiled": "10/07/2026",

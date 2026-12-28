@@ -275,19 +275,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Bicycle Health, Inc.",
-    "caseNumber": "10-CA-400571",
-    "dateFiled": "12/03/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Rome, GA",
-    "region": "Region 10, Atlanta, Georgia",
-    "url": "https://www.nlrb.gov/case/10-CA-400571",
-    "archivedAt": "2026-12-05T00:05:55.728Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Kaiser Foundation Health Plan of Washington",
     "caseNumber": "19-RC-400577",
     "dateFiled": "12/03/2026",

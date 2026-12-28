@@ -483,19 +483,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "GE Aerospace",
-    "caseNumber": "01-CA-399453",
-    "dateFiled": "11/16/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Lynn, MA",
-    "region": "Region 01, Boston, Massachusetts",
-    "url": "https://www.nlrb.gov/case/01-CA-399453",
-    "archivedAt": "2026-11-19T16:02:42.856Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Quarries Direct International LLC",
     "caseNumber": "28-CA-399489",
     "dateFiled": "11/16/2026",
@@ -1128,19 +1115,6 @@
     "location": "Little Rock, AR",
     "region": "Region 15, New Orleans, Louisiana",
     "url": "https://www.nlrb.gov/case/15-CA-399579",
-    "archivedAt": "2026-11-19T20:03:12.743Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "OPEIU Local 8 (Sea Mar CHC)",
-    "caseNumber": "19-CB-399581",
-    "dateFiled": "11/18/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Tukwila, WA",
-    "region": "Region 19, Seattle, Washington",
-    "url": "https://www.nlrb.gov/case/19-CB-399581",
     "archivedAt": "2026-11-19T20:03:12.743Z"
   },
   {

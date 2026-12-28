@@ -470,19 +470,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Nevada State Education Association (NSEA)",
-    "caseNumber": "28-CB-394219",
-    "dateFiled": "09/03/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Pahrump, NV",
-    "region": "Region 28, Phoenix, Arizona",
-    "url": "https://www.nlrb.gov/case/28-CB-394219",
-    "archivedAt": "2026-09-04T21:56:27.897Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "APWU (United Postal Service)",
     "caseNumber": "05-CB-394227",
     "dateFiled": "09/03/2026",
@@ -491,45 +478,6 @@
     "location": "Baltimore, MD",
     "region": "Region 05, Baltimore, Maryland",
     "url": "https://www.nlrb.gov/case/05-CB-394227",
-    "archivedAt": "2026-09-04T21:56:27.897Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "OSF St Francis",
-    "caseNumber": "25-CA-394231",
-    "dateFiled": "09/03/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Peoria, IL",
-    "region": "Region 25, Indianapolis, Indiana",
-    "url": "https://www.nlrb.gov/case/25-CA-394231",
-    "archivedAt": "2026-09-04T21:56:27.897Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Wynn MA, LLC d/b/a Encore Boston Harbor",
-    "caseNumber": "01-CA-394236",
-    "dateFiled": "09/03/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Everett, MA",
-    "region": "Region 01, Boston, Massachusetts",
-    "url": "https://www.nlrb.gov/case/01-CA-394236",
-    "archivedAt": "2026-09-04T21:56:27.897Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "V2X",
-    "caseNumber": "15-CA-394229",
-    "dateFiled": "09/03/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "New Orleans, LA",
-    "region": "Region 15, New Orleans, Louisiana",
-    "url": "https://www.nlrb.gov/case/15-CA-394229",
     "archivedAt": "2026-09-04T21:56:27.897Z"
   },
   {

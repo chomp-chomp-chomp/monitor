@@ -418,19 +418,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Data Dimensions a One Call Company",
-    "caseNumber": "25-CA-401514",
-    "dateFiled": "12/16/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Clinton, IA",
-    "region": "Region 25, Indianapolis, Indiana",
-    "url": "https://www.nlrb.gov/case/25-CA-401514",
-    "archivedAt": "2026-12-17T16:02:28.486Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Fields Motorcars Chicago",
     "caseNumber": "13-CA-401523",
     "dateFiled": "12/16/2026",
@@ -699,19 +686,6 @@
     "location": "Forest Park, GA",
     "region": "Region 10, Atlanta, Georgia",
     "url": "https://www.nlrb.gov/case/10-CA-401558",
-    "archivedAt": "2026-12-17T20:02:39.943Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "United auto workers (UAW) Local 5287 (Thomas Built Buses, Inc.)",
-    "caseNumber": "10-CB-401557",
-    "dateFiled": "12/16/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Archdale, NC",
-    "region": "Region 10, Atlanta, Georgia",
-    "url": "https://www.nlrb.gov/case/10-CB-401557",
     "archivedAt": "2026-12-17T20:02:39.943Z"
   },
   {
@@ -1042,58 +1016,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Interkal, LLC",
-    "caseNumber": "07-CA-401521",
-    "dateFiled": "12/15/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Kalamazoo, MI",
-    "region": "Region 07, Detroit, Michigan",
-    "url": "https://www.nlrb.gov/case/07-CA-401521",
-    "archivedAt": "2026-12-17T20:02:39.943Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Safeway, Inc.",
-    "caseNumber": "27-CA-401535",
-    "dateFiled": "12/15/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Englewood, CO",
-    "region": "Region 27, Denver, Colorado",
-    "url": "https://www.nlrb.gov/case/27-CA-401535",
-    "archivedAt": "2026-12-17T20:02:39.943Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "United Parcel Service",
-    "caseNumber": "07-CA-401520",
-    "dateFiled": "12/15/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Wyoming, MI",
-    "region": "Region 07, Detroit, Michigan",
-    "url": "https://www.nlrb.gov/case/07-CA-401520",
-    "archivedAt": "2026-12-17T20:02:39.943Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Local 2776, United Brotherhood of Carpenters and Joiners of America (UBC), (Interkal LLC)",
-    "caseNumber": "07-CB-401513",
-    "dateFiled": "12/15/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Kalamazoo, MI",
-    "region": "Region 07, Detroit, Michigan",
-    "url": "https://www.nlrb.gov/case/07-CB-401513",
-    "archivedAt": "2026-12-17T20:02:39.943Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "UNITE HERE Local 100 (BSE GLOBAL/Levy Restaurants(Joint Employer))",
     "caseNumber": "29-CB-401564",
     "dateFiled": "12/15/2026",
@@ -1102,19 +1024,6 @@
     "location": "Brooklyn, NY",
     "region": "Region 29, Brooklyn, New York",
     "url": "https://www.nlrb.gov/case/29-CB-401564",
-    "archivedAt": "2026-12-17T20:02:39.943Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "AT&T",
-    "caseNumber": "18-CA-401560",
-    "dateFiled": "12/15/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Madison, WI",
-    "region": "Region 18, Minneapolis, Minnesota",
-    "url": "https://www.nlrb.gov/case/18-CA-401560",
     "archivedAt": "2026-12-17T20:02:39.943Z"
   },
   {

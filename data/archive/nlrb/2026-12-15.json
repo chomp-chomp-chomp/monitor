@@ -353,19 +353,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Johns Mansville",
-    "caseNumber": "08-CA-401278",
-    "dateFiled": "12/14/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Defiance, OH",
-    "region": "Region 08, Cleveland, Ohio",
-    "url": "https://www.nlrb.gov/case/08-CA-401278",
-    "archivedAt": "2026-12-15T16:03:18.640Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "United States Postal Service",
     "caseNumber": "05-CA-401282",
     "dateFiled": "12/14/2026",

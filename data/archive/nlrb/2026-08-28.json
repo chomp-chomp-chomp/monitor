@@ -756,32 +756,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Compass Group USA, Inc.",
-    "caseNumber": "27-CA-393736",
-    "dateFiled": "08/26/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Denver, CO",
-    "region": "Region 27, Denver, Colorado",
-    "url": "https://www.nlrb.gov/case/27-CA-393736",
-    "archivedAt": "2026-08-28T21:56:11.283Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Fontainebleau Las Vegas",
-    "caseNumber": "28-CA-393742",
-    "dateFiled": "08/26/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Las Vegas, NV",
-    "region": "Region 28, Phoenix, Arizona",
-    "url": "https://www.nlrb.gov/case/28-CA-393742",
-    "archivedAt": "2026-08-28T21:56:11.283Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Teamsters Local Union No. 186 (Waste Management)",
     "caseNumber": "31-CB-393737",
     "dateFiled": "08/26/2026",
