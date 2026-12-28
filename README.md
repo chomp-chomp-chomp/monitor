@@ -140,47 +140,52 @@ pick it up automatically.
 
 Separate from the personal email above, the monitor can also notify a
 curated list of subscribers via [Resend
-Broadcasts](https://resend.com/docs) — a different Resend feature from the
-transactional `/emails` API the personal notification uses. This is
-**off by default** and requires explicit configuration to do anything at
-all; leaving it unconfigured is identical to it not existing.
+Broadcasts](https://resend.com/docs/dashboard/broadcasts/introduction) — a
+different Resend feature from the transactional `/emails` API the personal
+notification uses. This is **off by default** and requires explicit
+configuration to do anything at all; leaving it unconfigured is identical
+to it not existing.
 
-> **⚠️ Unverified against live Resend docs.** The Broadcasts/Audiences API
-> shapes in `src/core/broadcast.js` were written from training-era
-> knowledge — this development environment had no network path to
-> resend.com to confirm them against current documentation. Before setting
-> `BROADCAST_ENABLED=true` for real, verify: the two-step draft-then-send
-> shape (`POST /broadcasts`, then `POST /broadcasts/:id/send`) and its field
-> names; the unsubscribe merge-tag syntax (`{{{RESEND_UNSUBSCRIBE_URL}}}`)
-> and whether it's required or just recommended; and whether your API key
-> needs "Full access" rather than "Sending access only" for Audiences and
-> Broadcasts. The dry-run and one-person-test-audience steps below exist
-> specifically so a wrong assumption here surfaces as a loud, safe error
-> instead of a silent failure or a real send to the wrong people.
+> **Verified against Resend's own docs** (a `llms-full.txt` export of their
+> documentation, read directly — this development environment still has no
+> network path to resend.com itself). Worth knowing: in November 2025
+> Resend replaced "Audiences" with "Segments" (the Audiences API is
+> deprecated), so this integration targets Segments throughout. Creating a
+> broadcast requires a **Full access** API key — a "Sending access" key can
+> only call the separate send-an-existing-broadcast-by-ID endpoint, not
+> create one — so `RESEND_BROADCAST_API_KEY` needs Full access. The
+> unsubscribe merge tag (`{{{RESEND_UNSUBSCRIBE_URL}}}`) and the
+> create-with-`send:true` single-call shape used here both match current
+> docs. Also confirmed: Resend's free plan gives Marketing/Broadcast sends
+> their own allowance — unlimited sends to up to 1,000 contacts/month — kept
+> entirely separate from the personal transactional quota (100/day,
+> 3,000/month), so this can't exhaust your personal email allowance or vice
+> versa.
 
 ### What it sends
 
 A single HTML email per run with new filings since the last successful
 broadcast (not necessarily since the last run — see "Reliability" below):
 a table linking to each case's official NLRB page, a link to the chom.ps
-dashboard, and Resend's unsubscribe link. No CSV attachment, and no
-subscriber or owner email address ever appears in the body — the
-recipient list lives entirely in Resend's Audience, which this code never
-reads.
+dashboard, and Resend's unsubscribe link (which leads to a preference page
+where a recipient can unsubscribe from everything, or just this kind of
+email if you later set up Resend's Topics). No CSV attachment, and no
+subscriber or owner email address ever appears in the body — the recipient
+list lives entirely in Resend's Segment, which this code never reads.
 
 ### Configuration
 
-Nothing is auto-created. You create the Audience by hand once in the
-Resend dashboard (name it **NLRB Filing Alerts**, or whatever you like —
-the name itself isn't read by this code, only its ID is), then add:
+Nothing is auto-created. You create the Segment by hand once in the Resend
+dashboard (name it **NLRB Filing Alerts**, or whatever you like — the name
+itself isn't read by this code, only its ID is), then add:
 
 | Type | Name | Purpose |
 |---|---|---|
-| Secret | `RESEND_BROADCAST_API_KEY` | A **separate** Resend API key from the personal `RESEND_API_KEY`, scoped to this feature. |
+| Secret | `RESEND_BROADCAST_API_KEY` | A **separate**, **Full access** Resend API key from the personal `RESEND_API_KEY`. Full access is required to create a broadcast at all — Sending access isn't enough. |
 | Secret | `RESEND_BROADCAST_FROM` | Optional. Sender address for broadcasts; falls back to `NOTIFY_EMAIL_FROM` if unset. |
-| Variable | `RESEND_BROADCAST_AUDIENCE_ID` | The Audience's ID from the Resend dashboard. |
+| Variable | `RESEND_BROADCAST_SEGMENT_ID` | The Segment's ID from the Resend dashboard. |
 | Variable | `BROADCAST_ENABLED` | Must be the literal string `true` to send anything at all. Unset/anything else = fully inert. |
-| Variable | `BROADCAST_DRY_RUN` | `true` to compute and log what *would* be sent (subject, recipient-count-equivalent, record count) without making any network call. |
+| Variable | `BROADCAST_DRY_RUN` | `true` to compute and log what *would* be sent (subject, record count) without making any network call. |
 
 ### Safe testing procedure
 
@@ -188,20 +193,22 @@ the name itself isn't read by this code, only its ID is), then add:
    workflow manually and check the job summary / logs for a `[broadcast]
    DRY RUN` line with the content you'd expect. No email is sent and no
    state changes.
-2. Create a **second, temporary** Resend Audience with just your own email
-   in it. Point `RESEND_BROADCAST_AUDIENCE_ID` at that one, set
+2. Create a **second, temporary** Resend Segment with just your own email
+   in it. Point `RESEND_BROADCAST_SEGMENT_ID` at that one, set
    `BROADCAST_DRY_RUN=false`, and run the workflow manually (ideally when
    there's a real new filing, or temporarily edit the ledger to manufacture
    one). Confirm you receive it, the unsubscribe link works, and nothing
-   looks wrong.
-3. Only then point `RESEND_BROADCAST_AUDIENCE_ID` at the real "NLRB Filing
-   Alerts" audience.
+   looks wrong. (Resend's dashboard composer also has its own "Send Test
+   Email" button, independent of this — a quick extra sanity check if
+   you're ever composing a broadcast by hand instead.)
+3. Only then point `RESEND_BROADCAST_SEGMENT_ID` at the real "NLRB Filing
+   Alerts" segment.
 
 For the initial 50-person cap: Phase 1 doesn't manage the subscriber list
-programmatically at all. You add approved contacts to the Audience by
-hand in Resend's dashboard, which also shows you the current contact
-count, delivery stats per broadcast, and who's unsubscribed — no separate
-tooling needed for that.
+programmatically at all. You add approved contacts to the Segment by hand
+in Resend's dashboard, which also shows you the current contact count,
+delivery stats per broadcast, and who's unsubscribed — no separate tooling
+needed for that.
 
 ### Reliability
 

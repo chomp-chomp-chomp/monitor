@@ -34,17 +34,15 @@ const exists = async (file) => {
 /**
  * Runs the real src/run.js in a subprocess against a tmpdir, intercepting
  * every outbound request: NLRB pages, personal/failure transactional email
- * (api.resend.com/emails), and the broadcast create+send calls
- * (api.resend.com/broadcasts, .../broadcasts/:id/send). Nothing real is
- * ever sent.
+ * (api.resend.com/emails), and the single create-and-send broadcast call
+ * (api.resend.com/broadcasts with send:true). Nothing real is ever sent.
  */
 function makeRunner(root) {
-  return (pages, { broadcastEnabled = 'false', dryRun = 'false', failCreate = false, failSend = false } = {}) => {
+  return (pages, { broadcastEnabled = 'false', dryRun = 'false', failBroadcast = false } = {}) => {
     const script = `
-      import { writeFile, appendFile } from 'node:fs/promises';
+      import { writeFile } from 'node:fs/promises';
       const pages = ${JSON.stringify(pages.map(cards))};
-      const failCreate = ${JSON.stringify(Boolean(failCreate))};
-      const failSend = ${JSON.stringify(Boolean(failSend))};
+      const failBroadcast = ${JSON.stringify(Boolean(failBroadcast))};
       globalThis.fetch = async (url, options) => {
         const target = new URL(url);
         if (target.hostname === 'www.nlrb.gov') {
@@ -56,13 +54,8 @@ function makeRunner(root) {
             return Response.json({ id: 'fake-email' });
           }
           if (target.pathname === '/broadcasts') {
-            await writeFile('broadcast-create.json', options.body);
-            if (failCreate) return new Response('mock create failure', { status: 500 });
-            return Response.json({ id: 'fake-broadcast-id' });
-          }
-          if (target.pathname === '/broadcasts/fake-broadcast-id/send') {
-            await appendFile('broadcast-send.log', 'sent\\n');
-            if (failSend) return new Response('mock send failure', { status: 500 });
+            await writeFile('broadcast.json', options.body);
+            if (failBroadcast) return new Response('mock broadcast failure', { status: 500 });
             return Response.json({ id: 'fake-broadcast-id' });
           }
         }
@@ -83,7 +76,7 @@ function makeRunner(root) {
         BROADCAST_ENABLED: broadcastEnabled,
         BROADCAST_DRY_RUN: dryRun,
         RESEND_BROADCAST_API_KEY: 'fake-broadcast-key',
-        RESEND_BROADCAST_AUDIENCE_ID: 'fake-audience-id',
+        RESEND_BROADCAST_SEGMENT_ID: 'fake-segment-id',
       },
     });
   };
@@ -91,7 +84,7 @@ function makeRunner(root) {
 
 const pendingPath = (root) => path.join(root, 'data/broadcast/nlrb-pending.json');
 
-test('broadcast is disabled by default, even with new filings and a fully configured audience/key', async () => {
+test('broadcast is disabled by default, even with new filings and a fully configured segment/key', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'broadcast-test-'));
   try {
     const run = makeRunner(root);
@@ -99,7 +92,7 @@ test('broadcast is disabled by default, even with new filings and a fully config
     const result = run([[1, 2, 3]]); // one new filing, BROADCAST_ENABLED left at default 'false'
     assert.equal(result.status, 0, result.stderr + result.stdout);
     assert.match(result.stdout, /1 new filing/);
-    assert.equal(await exists(path.join(root, 'broadcast-create.json')), false);
+    assert.equal(await exists(path.join(root, 'broadcast.json')), false);
     assert.equal(await exists(path.join(root, 'email.json')), true); // personal email unaffected
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -112,11 +105,11 @@ test('bootstrap and quiet runs never trigger a broadcast, even when enabled', as
     const run = makeRunner(root);
     const bootstrapResult = run([[1, 2]], { broadcastEnabled: 'true' });
     assert.match(bootstrapResult.stdout, /seeded 2 existing filings/);
-    assert.equal(await exists(path.join(root, 'broadcast-create.json')), false);
+    assert.equal(await exists(path.join(root, 'broadcast.json')), false);
 
     const quietResult = run([[1, 2]], { broadcastEnabled: 'true' }); // nothing new
     assert.match(quietResult.stdout, /Nothing new/);
-    assert.equal(await exists(path.join(root, 'broadcast-create.json')), false);
+    assert.equal(await exists(path.join(root, 'broadcast.json')), false);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -132,17 +125,15 @@ test('new filings produce a broadcast with the unsubscribe tag and no stray addr
     assert.equal(result.status, 0, result.stderr + result.stdout);
     assert.match(result.stdout, /broadcast: sent 2 filing/);
 
-    const draft = JSON.parse(await readFile(path.join(root, 'broadcast-create.json'), 'utf8'));
-    assert.equal(draft.audience_id, 'fake-audience-id');
+    const draft = JSON.parse(await readFile(path.join(root, 'broadcast.json'), 'utf8'));
+    assert.equal(draft.segment_id, 'fake-segment-id');
+    assert.equal(draft.send, true); // create-and-send in one call
     assert.equal(draft.from, 'from@example.test'); // falls back to NOTIFY_EMAIL_FROM
     assert.match(draft.subject, /2 new filings/);
     assert.ok(draft.html.includes('{{{RESEND_UNSUBSCRIBE_URL}}}'), 'broadcast HTML must include the unsubscribe merge tag');
     assert.ok(!draft.html.includes('to@example.test'), 'broadcast body must not contain the owner\'s notify address');
     assert.ok(!draft.html.includes('from@example.test'), 'broadcast body must not contain the owner\'s from address');
     assert.ok(!('attachments' in draft), 'broadcasts should not carry a CSV attachment');
-
-    const sendLog = await readFile(path.join(root, 'broadcast-send.log'), 'utf8');
-    assert.equal(sendLog.trim().split('\n').length, 1); // sent exactly once
 
     assert.deepEqual(await readJson(pendingPath(root)), []); // cleared (as an empty array), not left with stale entries
 
@@ -162,8 +153,7 @@ test('dry run makes no network call and leaves the pending queue untouched', asy
     const result = run([[1, 2, 3]], { broadcastEnabled: 'true', dryRun: 'true' });
     assert.equal(result.status, 0, result.stderr + result.stdout);
     assert.match(result.stdout, /DRY RUN/);
-    assert.equal(await exists(path.join(root, 'broadcast-create.json')), false);
-    assert.equal(await exists(path.join(root, 'broadcast-send.log')), false);
+    assert.equal(await exists(path.join(root, 'broadcast.json')), false);
     assert.equal(await exists(pendingPath(root)), false);
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -176,7 +166,7 @@ test('a failed broadcast is queued for retry, fails the job, and does not affect
     const run = makeRunner(root);
     run([[1, 2]]); // bootstrap
 
-    const failedResult = run([[1, 2, 3]], { broadcastEnabled: 'true', failCreate: true });
+    const failedResult = run([[1, 2, 3]], { broadcastEnabled: 'true', failBroadcast: true });
     assert.notEqual(failedResult.status, 0);
     assert.match(failedResult.stdout, /broadcast: FAILED/);
     const pendingAfterFailure = await readJson(pendingPath(root));
@@ -192,7 +182,7 @@ test('a failed broadcast is queued for retry, fails the job, and does not affect
     assert.equal(retryResult.status, 0, retryResult.stderr + retryResult.stdout);
     assert.match(retryResult.stdout, /Nothing new/); // no new personal email
     assert.match(retryResult.stdout, /broadcast: sent 1 filing/); // but the pending one still goes out
-    const draft = JSON.parse(await readFile(path.join(root, 'broadcast-create.json'), 'utf8'));
+    const draft = JSON.parse(await readFile(path.join(root, 'broadcast.json'), 'utf8'));
     assert.match(draft.html, /01-RC-3/);
     assert.equal(await exists(path.join(root, 'email.json')), false);
     assert.deepEqual(await readJson(pendingPath(root)), []);

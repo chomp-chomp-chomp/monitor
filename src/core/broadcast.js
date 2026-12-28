@@ -1,21 +1,27 @@
 import { BRAND, escapeHtml, emailShell, dashboardButtonHtml, recordsTableHtml, titleLabelFor } from './emailTheme.js';
 
 /**
- * ⚠️ UNVERIFIED AGAINST LIVE RESEND DOCS. This session had no network path to
- * resend.com (same sandbox restriction that blocked nlrb.gov earlier in this
- * project), so the Audiences/Broadcasts endpoint shapes below are written
- * from training-era knowledge, not confirmed against current documentation.
- * Before setting BROADCAST_ENABLED=true for real:
- *   - Confirm POST /broadcasts (create a draft) and POST /broadcasts/:id/send
- *     (trigger it) are still the current two-step shape, and that the field
- *     names (audience_id, from, subject, html) are current.
- *   - Confirm the unsubscribe merge-tag literal syntax ({{{RESEND_UNSUBSCRIBE_URL}}}
- *     below) and whether Resend requires it to be present or just recommends it.
- *   - Confirm whether creating/sending a Broadcast needs an API key with
- *     "Full access" rather than "Sending access only".
- * The BROADCAST_DRY_RUN mode and the one-person-test-audience procedure in
- * the README exist specifically so a wrong assumption here surfaces as a
- * loud, safe error instead of a silent failure.
+ * Verified against Resend's own docs (a user-provided llms-full.txt export,
+ * read directly — this sandbox has no network path to resend.com itself).
+ * Key points, each citable to that export:
+ *   - In November 2025 Resend replaced "Audiences" with "Segments" — the
+ *     Audiences API is deprecated. The create-broadcast field is now
+ *     `segment_id`, not `audience_id`.
+ *   - POST /broadcasts accepts `send: true` to create and send in one call
+ *     (used here, for atomicity — no orphaned-draft state if the network
+ *     call itself fails). A separate POST /broadcasts/:id/send also still
+ *     exists for a create-then-send-later flow, but isn't needed here.
+ *   - The unsubscribe merge tag is exactly `{{{RESEND_UNSUBSCRIBE_URL}}}`,
+ *     as already used below.
+ *   - Creating a broadcast requires a **Full access** API key — the
+ *     lighter-weight "Sending access" permission can only call the
+ *     separate by-ID send endpoint, not create one, so splitting into two
+ *     calls would not have allowed using a more restricted key anyway.
+ *   - Resend's current free plan gives Marketing/Broadcast sends their own
+ *     allowance — "unlimited emails to up to 1,000 contacts per month" —
+ *     entirely separate from the personal transactional quota
+ *     (100/day, 3,000/month), so broadcasts can't exhaust the personal
+ *     email allowance or vice versa.
  */
 
 const RESEND_API_BASE = 'https://api.resend.com';
@@ -59,28 +65,15 @@ function buildBroadcastHtml(records, dashboardUrl) {
   return emailShell(inner, Array.from(bySource.keys()), { footerHtml });
 }
 
-async function createBroadcastDraft({ apiKey, audienceId, from, subject, html }) {
+async function createAndSendBroadcast({ apiKey, segmentId, from, subject, html }) {
   const res = await fetch(`${RESEND_API_BASE}/broadcasts`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ audience_id: audienceId, from, subject, html }),
+    body: JSON.stringify({ segment_id: segmentId, from, subject, html, send: true }),
   });
   if (!res.ok) {
     const body = await res.text().catch(() => '');
-    throw new Error(`Resend broadcast create error ${res.status}: ${body}`);
-  }
-  return res.json();
-}
-
-async function triggerBroadcastSend({ apiKey, broadcastId }) {
-  const res = await fetch(`${RESEND_API_BASE}/broadcasts/${broadcastId}/send`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({}),
-  });
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(`Resend broadcast send error ${res.status}: ${body}`);
+    throw new Error(`Resend broadcast error ${res.status}: ${body}`);
   }
   return res.json();
 }
@@ -89,7 +82,7 @@ async function triggerBroadcastSend({ apiKey, broadcastId }) {
  * Sends (or, in dry-run mode, just logs) a subscriber broadcast for a flat
  * list of already-deduplicated records. Never includes a CSV attachment or
  * any subscriber/owner address — Resend resolves the unsubscribe link and
- * recipient list server-side from the audience, which this code never reads.
+ * recipient list server-side from the segment, which this code never reads.
  *
  * @param {object[]} records
  * @param {NodeJS.ProcessEnv} env
@@ -98,16 +91,16 @@ async function triggerBroadcastSend({ apiKey, broadcastId }) {
 export async function sendBroadcast(records, env) {
   const {
     RESEND_BROADCAST_API_KEY,
-    RESEND_BROADCAST_AUDIENCE_ID,
+    RESEND_BROADCAST_SEGMENT_ID,
     RESEND_BROADCAST_FROM,
     NOTIFY_EMAIL_FROM,
     DASHBOARD_URL,
     BROADCAST_DRY_RUN,
   } = env;
 
-  if (!RESEND_BROADCAST_API_KEY || !RESEND_BROADCAST_AUDIENCE_ID) {
+  if (!RESEND_BROADCAST_API_KEY || !RESEND_BROADCAST_SEGMENT_ID) {
     throw new Error(
-      'Missing RESEND_BROADCAST_API_KEY or RESEND_BROADCAST_AUDIENCE_ID environment variables'
+      'Missing RESEND_BROADCAST_API_KEY or RESEND_BROADCAST_SEGMENT_ID environment variables'
     );
   }
   const from = RESEND_BROADCAST_FROM || NOTIFY_EMAIL_FROM;
@@ -123,20 +116,19 @@ export async function sendBroadcast(records, env) {
 
   if (BROADCAST_DRY_RUN === 'true') {
     console.log('[broadcast] DRY RUN — no network call made. Would send:');
-    console.log(`[broadcast]   audience: ${RESEND_BROADCAST_AUDIENCE_ID}`);
+    console.log(`[broadcast]   segment: ${RESEND_BROADCAST_SEGMENT_ID}`);
     console.log(`[broadcast]   from: ${from}`);
     console.log(`[broadcast]   subject: ${subject}`);
     console.log(`[broadcast]   record count: ${records.length}`);
     return { dryRun: true };
   }
 
-  const draft = await createBroadcastDraft({
+  const result = await createAndSendBroadcast({
     apiKey: RESEND_BROADCAST_API_KEY,
-    audienceId: RESEND_BROADCAST_AUDIENCE_ID,
+    segmentId: RESEND_BROADCAST_SEGMENT_ID,
     from,
     subject,
     html,
   });
-  await triggerBroadcastSend({ apiKey: RESEND_BROADCAST_API_KEY, broadcastId: draft.id });
-  return { dryRun: false, broadcastId: draft.id };
+  return { dryRun: false, broadcastId: result.id };
 }
