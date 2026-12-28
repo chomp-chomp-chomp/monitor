@@ -8,6 +8,8 @@ import { generateDashboard, generateArchivePages, generateRecentPage } from './c
 import { buildSearchIndex } from './core/searchIndex.js';
 import { buildWeeklyDigest } from './core/digest.js';
 import { sendNewFilingsEmail, sendFailureEmail } from './core/email.js';
+import { sendBroadcast } from './core/broadcast.js';
+import { loadPending, savePending, clearPending } from './core/broadcastQueue.js';
 
 const RECENT_RECORDS_LIMIT = 100;
 
@@ -79,6 +81,45 @@ async function runSource(source) {
   return { source, ok: true, newRecords, checkedAt: runAt.toISOString() };
 }
 
+/**
+ * Subscriber broadcast — entirely separate from the personal email above:
+ * gated behind BROADCAST_ENABLED (opt-in, off by default), never affects
+ * personal-email success/failure, and uses its own pending-retry queue so a
+ * failed send isn't lost just because the ledger has already moved on.
+ */
+async function runBroadcast(results, env) {
+  if (env.BROADCAST_ENABLED !== 'true') return;
+
+  for (const r of results) {
+    if (!r.ok) continue; // nothing new to broadcast for a source that failed to fetch
+
+    const pending = await loadPending(r.source.id);
+    const combined = uniqueCases([...pending, ...r.newRecords]);
+    if (combined.length === 0) continue; // quiet run, nothing pending either
+
+    try {
+      const outcome = await sendBroadcast(combined, env);
+      if (outcome.dryRun) {
+        await summarize(
+          `- **${r.source.label}** broadcast: DRY RUN — would send ${combined.length} filing(s); pending queue left untouched.`
+        );
+      } else {
+        await clearPending(r.source.id);
+        await summarize(
+          `- **${r.source.label}** broadcast: sent ${combined.length} filing(s) (broadcast id ${outcome.broadcastId}).`
+        );
+      }
+    } catch (err) {
+      await savePending(r.source.id, combined);
+      console.error(`Broadcast failed for ${r.source.label}:`, err.message);
+      await summarize(
+        `- **${r.source.label}** broadcast: FAILED — ${err.message}. ${combined.length} filing(s) queued for retry next run.`
+      );
+      process.exitCode = 1;
+    }
+  }
+}
+
 async function main() {
   await summarize(`## Filings monitor run — ${new Date().toISOString()}`);
 
@@ -131,6 +172,8 @@ async function main() {
     await sendFailureEmail(failures, process.env);
     process.exitCode = 1;
   }
+
+  await runBroadcast(results, process.env);
 }
 
 main().catch((err) => {
