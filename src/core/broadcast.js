@@ -52,10 +52,16 @@ function buildBroadcastHtml(records, dashboardUrl) {
   // The literal {{{RESEND_UNSUBSCRIBE_URL}}} tag is resolved per-recipient by
   // Resend at send time — it never touches our code, so no subscriber or
   // owner address is ever read, logged, or stored by this pipeline.
+  const forwardLine = dashboardUrl
+    ? `Know someone else who'd want these alerts? Forward this email, or point them to <a href="${escapeHtml(dashboardUrl)}" style="color:${BRAND.accent};">${escapeHtml(dashboardUrl)}</a> to request access.`
+    : `Know someone else who'd want these alerts? Forward this email along.`;
   const footerHtml = `
-    <p style="margin:0 0 10px;font-size:11px;">
+    <p style="margin:0 0 14px;font-size:12px;color:${BRAND.text};">
+      ${forwardLine}
+    </p>
+    <p style="margin:0 0 10px;font-size:12px;">
       You're receiving this because you asked to be notified of new NLRB filings.
-      <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${BRAND.textMuted};text-decoration:underline;">Unsubscribe</a>
+      <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${BRAND.text};text-decoration:underline;font-weight:600;">Unsubscribe</a>
     </p>
     <p style="margin:0 0 8px;">
       <a href="mailto:filings@chom.ps" style="color:${BRAND.accent};text-decoration:none;">filings@chom.ps</a>
