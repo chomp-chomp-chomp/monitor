@@ -496,19 +496,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "APWU",
-    "caseNumber": "12-CB-391925",
-    "dateFiled": "07/30/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Kendall, FL",
-    "region": "Region 12, Tampa, Florida",
-    "url": "https://www.nlrb.gov/case/12-CB-391925",
-    "archivedAt": "2026-07-31T16:32:03.555Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Hanford Atomic Metal Trades Council (Pacific Northwest National Laboratory)",
     "caseNumber": "19-CB-391937",
     "dateFiled": "07/30/2026",

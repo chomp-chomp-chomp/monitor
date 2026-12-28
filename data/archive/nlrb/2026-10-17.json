@@ -284,44 +284,5 @@
     "region": "Region 10, Atlanta, Georgia",
     "url": "https://www.nlrb.gov/case/10-CA-397137",
     "archivedAt": "2026-10-17T00:08:53.871Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Catholic Community Services - Family Behavioral Health",
-    "caseNumber": "19-CA-397163",
-    "dateFiled": "10/15/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Bremerton, WA",
-    "region": "Region 19, Seattle, Washington",
-    "url": "https://www.nlrb.gov/case/19-CA-397163",
-    "archivedAt": "2026-10-17T00:08:53.871Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Communication Workers of America Local #387 (Brightspeed)",
-    "caseNumber": "10-CB-397160",
-    "dateFiled": "10/15/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Bluff City, TN",
-    "region": "Region 10, Atlanta, Georgia",
-    "url": "https://www.nlrb.gov/case/10-CB-397160",
-    "archivedAt": "2026-10-17T00:08:53.871Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Teamsters Local Union #509 (United Parcel Service)",
-    "caseNumber": "10-CB-397167",
-    "dateFiled": "10/15/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "West Columbia, SC",
-    "region": "Region 10, Atlanta, Georgia",
-    "url": "https://www.nlrb.gov/case/10-CB-397167",
-    "archivedAt": "2026-10-17T00:08:53.871Z"
   }
 ]

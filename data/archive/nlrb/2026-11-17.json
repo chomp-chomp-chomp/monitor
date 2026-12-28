@@ -210,19 +210,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Wild Rice Electric Cooperative Inc.",
-    "caseNumber": "18-RC-399328",
-    "dateFiled": "11/16/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "Grand Forks, ND",
-    "region": "Region 18, Minneapolis, Minnesota",
-    "url": "https://www.nlrb.gov/case/18-RC-399328",
-    "archivedAt": "2026-11-17T08:03:17.868Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Denver Kehillah",
     "caseNumber": "27-CA-399333",
     "dateFiled": "11/16/2026",
@@ -366,19 +353,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "International Longshoremen's Association, Local 1479 (Multiple Employers)",
-    "caseNumber": "15-CB-399320",
-    "dateFiled": "11/16/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "New Orleans, LA",
-    "region": "Region 15, New Orleans, Louisiana",
-    "url": "https://www.nlrb.gov/case/15-CB-399320",
-    "archivedAt": "2026-11-17T16:03:06.931Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "United States Postal Service",
     "caseNumber": "15-CA-399385",
     "dateFiled": "11/17/2026",
@@ -470,32 +444,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "48Forty Solutions, LLC",
-    "caseNumber": "10-CA-399343",
-    "dateFiled": "11/16/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Atlanta, GA",
-    "region": "Region 10, Atlanta, Georgia",
-    "url": "https://www.nlrb.gov/case/10-CA-399343",
-    "archivedAt": "2026-11-17T20:03:16.809Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "United States Postal Service",
-    "caseNumber": "25-CA-399349",
-    "dateFiled": "11/16/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Yorkville, IL",
-    "region": "Region 25, Indianapolis, Indiana",
-    "url": "https://www.nlrb.gov/case/25-CA-399349",
-    "archivedAt": "2026-11-17T20:03:16.809Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Brightspeed",
     "caseNumber": "08-CA-399371",
     "dateFiled": "11/16/2026",
@@ -517,45 +465,6 @@
     "location": "Blue Island, IL",
     "region": "Region 13, Chicago, Illinois",
     "url": "https://www.nlrb.gov/case/13-CA-399392",
-    "archivedAt": "2026-11-17T20:03:16.809Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Ellison Bronze Inc.",
-    "caseNumber": "03-CA-399370",
-    "dateFiled": "11/16/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Falconer, NY",
-    "region": "Region 03, Buffalo, New York",
-    "url": "https://www.nlrb.gov/case/03-CA-399370",
-    "archivedAt": "2026-11-17T20:03:16.809Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "NRG Energy, Inc.",
-    "caseNumber": "06-RM-399376",
-    "dateFiled": "11/16/2026",
-    "caseType": "RM",
-    "status": "Open",
-    "location": "Springdale, PA",
-    "region": "Region 06, Pittsburgh, Pennsylvania",
-    "url": "https://www.nlrb.gov/case/06-RM-399376",
-    "archivedAt": "2026-11-17T20:03:16.809Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Mohr Oil Company",
-    "caseNumber": "13-CA-399381",
-    "dateFiled": "11/16/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Forest Park, IL",
-    "region": "Region 13, Chicago, Illinois",
-    "url": "https://www.nlrb.gov/case/13-CA-399381",
     "archivedAt": "2026-11-17T20:03:16.809Z"
   },
   {

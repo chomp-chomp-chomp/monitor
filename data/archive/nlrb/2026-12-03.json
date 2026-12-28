@@ -93,19 +93,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "UAW Local 685 (Stellantis)",
-    "caseNumber": "25-CB-400400",
-    "dateFiled": "12/02/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Kokomo, IN",
-    "region": "Region 25, Indianapolis, Indiana",
-    "url": "https://www.nlrb.gov/case/25-CB-400400",
-    "archivedAt": "2026-12-03T00:08:46.694Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Team Clean, Inc.",
     "caseNumber": "04-CA-400416",
     "dateFiled": "12/02/2026",
@@ -284,19 +271,6 @@
     "region": "Region 21, Los Angeles, California",
     "url": "https://www.nlrb.gov/case/21-CA-400437",
     "archivedAt": "2026-12-03T00:08:46.694Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "General Dynamics",
-    "caseNumber": "28-RC-400411",
-    "dateFiled": "12/02/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "White Sands Missile Range, NM",
-    "region": "Region 28, Phoenix, Arizona",
-    "url": "https://www.nlrb.gov/case/28-RC-400411",
-    "archivedAt": "2026-12-03T12:04:43.862Z"
   },
   {
     "source": "nlrb",
@@ -626,32 +600,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Universal Studios Hollywood",
-    "caseNumber": "31-RC-400422",
-    "dateFiled": "12/01/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "Universal City, CA",
-    "region": "Region 31, Los Angeles, California",
-    "url": "https://www.nlrb.gov/case/31-RC-400422",
-    "archivedAt": "2026-12-03T16:03:55.113Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Quality Custom Distribution Services LLC",
-    "caseNumber": "28-RC-400389",
-    "dateFiled": "12/01/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "Las Vegas, NV",
-    "region": "Region 28, Phoenix, Arizona",
-    "url": "https://www.nlrb.gov/case/28-RC-400389",
-    "archivedAt": "2026-12-03T16:03:55.113Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "UFCW Local 3000 (Fred Meyer Store 652)",
     "caseNumber": "19-CB-400393",
     "dateFiled": "12/01/2026",
@@ -660,32 +608,6 @@
     "location": "Ellensburg, WA",
     "region": "Region 19, Seattle, Washington",
     "url": "https://www.nlrb.gov/case/19-CB-400393",
-    "archivedAt": "2026-12-03T16:03:55.113Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Chenega Global Protection, LLC",
-    "caseNumber": "08-RC-400365",
-    "dateFiled": "12/01/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "Sandusky, OH",
-    "region": "Region 08, Cleveland, Ohio",
-    "url": "https://www.nlrb.gov/case/08-RC-400365",
-    "archivedAt": "2026-12-03T16:03:55.113Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Crosby Street Transit, LLC, subsidiary of Via Transit",
-    "caseNumber": "32-RC-400378",
-    "dateFiled": "12/01/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "Tulare, CA",
-    "region": "Region 32, Oakland, California",
-    "url": "https://www.nlrb.gov/case/32-RC-400378",
     "archivedAt": "2026-12-03T16:03:55.113Z"
   },
   {
@@ -998,19 +920,6 @@
     "location": "Jefferson City, MO",
     "region": "Region 14, Saint Louis, Missouri",
     "url": "https://www.nlrb.gov/case/14-CA-400491",
-    "archivedAt": "2026-12-03T20:03:35.317Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Princeton Books LLC, d/b/a Labyrinth Books",
-    "caseNumber": "22-CA-400444",
-    "dateFiled": "12/02/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Princeton, NJ",
-    "region": "Region 22, Newark, New Jersey",
-    "url": "https://www.nlrb.gov/case/22-CA-400444",
     "archivedAt": "2026-12-03T20:03:35.317Z"
   },
   {

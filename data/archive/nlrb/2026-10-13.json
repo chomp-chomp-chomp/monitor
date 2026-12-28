@@ -509,19 +509,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Elwyn",
-    "caseNumber": "04-CA-396835",
-    "dateFiled": "10/13/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Media, PA",
-    "region": "Region 04, Philadelphia, Pennsylvania",
-    "url": "https://www.nlrb.gov/case/04-CA-396835",
-    "archivedAt": "2026-10-13T20:04:29.073Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "IAM District 751 (The Boeing Company)",
     "caseNumber": "19-CB-396837",
     "dateFiled": "10/13/2026",

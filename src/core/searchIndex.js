@@ -1,12 +1,13 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { uniqueCases } from './records.js';
 
 const ARCHIVE_DIR = path.resolve('data/archive');
 const DOCS_DIR = path.resolve('docs');
 
 /**
  * Builds a single consolidated, fetchable JSON index of everything archived
- * for a source — every daily archive file flattened into one array, newest
+ * for a source — daily archive files flattened into one unique-case array, newest
  * first. Meant for external consumers (e.g. a search page on another site)
  * that want the whole dataset without having to walk per-day archive files
  * themselves. Written to docs/search-index/<sourceId>.json.
@@ -20,12 +21,13 @@ export async function buildSearchIndex(sourceId, sourceLabel, sourceUrl) {
     if (err.code !== 'ENOENT') throw err;
   }
 
-  const records = [];
+  let records = [];
   for (const file of files) {
     const raw = await readFile(path.join(sourceDir, file), 'utf8');
     records.push(...JSON.parse(raw));
   }
   records.sort((a, b) => (b.archivedAt ?? '').localeCompare(a.archivedAt ?? ''));
+  records = uniqueCases(records);
 
   // Drop fields that are constant across every record (already present once
   // at the top level) to keep this file — which only grows — smaller.

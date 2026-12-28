@@ -93,19 +93,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "ZARA, USA, Inc. / ITX USA, LLC d/b/a ZARA",
-    "caseNumber": "27-CA-392107",
-    "dateFiled": "08/03/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Denver, CO",
-    "region": "Region 27, Denver, Colorado",
-    "url": "https://www.nlrb.gov/case/27-CA-392107",
-    "archivedAt": "2026-08-04T08:54:51.384Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "LKQ Corporation d/b/a Keystone Automotive Chicago",
     "caseNumber": "13-RC-392111",
     "dateFiled": "08/03/2026",
@@ -322,19 +309,6 @@
     "location": "Honolulu, HI",
     "region": "Region 20, San Francisco, California",
     "url": "https://www.nlrb.gov/case/20-CA-392093",
-    "archivedAt": "2026-08-04T08:54:51.384Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Clean Harbors Environmental Services, Inc.",
-    "caseNumber": "14-CA-392000",
-    "dateFiled": "07/30/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Caseyville, IL",
-    "region": "Region 14, Saint Louis, Missouri",
-    "url": "https://www.nlrb.gov/case/14-CA-392000",
     "archivedAt": "2026-08-04T08:54:51.384Z"
   },
   {

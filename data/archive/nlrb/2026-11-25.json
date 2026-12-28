@@ -93,19 +93,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "IKEA Distribution Services, Inc.",
-    "caseNumber": "13-CA-399931",
-    "dateFiled": "11/24/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Joliet, IL",
-    "region": "Region 13, Chicago, Illinois",
-    "url": "https://www.nlrb.gov/case/13-CA-399931",
-    "archivedAt": "2026-11-25T00:06:01.256Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "National Association of Letter Carriers (United States Postal Service)",
     "caseNumber": "25-CB-399952",
     "dateFiled": "11/24/2026",
@@ -166,19 +153,6 @@
     "location": "Buena Park, CA",
     "region": "Region 21, Los Angeles, California",
     "url": "https://www.nlrb.gov/case/21-RC-399958",
-    "archivedAt": "2026-11-25T00:06:01.256Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "CBS \"Beyond the Gates\"",
-    "caseNumber": "10-CA-399843",
-    "dateFiled": "11/23/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Atlanta, GA",
-    "region": "Region 10, Atlanta, Georgia",
-    "url": "https://www.nlrb.gov/case/10-CA-399843",
     "archivedAt": "2026-11-25T00:06:01.256Z"
   },
   {
@@ -491,19 +465,6 @@
     "location": "Las Vegas, NV",
     "region": "Region 28, Phoenix, Arizona",
     "url": "https://www.nlrb.gov/case/28-CA-399981",
-    "archivedAt": "2026-11-25T16:03:21.811Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "American Postal Workers Union (United States Postal Service)",
-    "caseNumber": "10-CB-399983",
-    "dateFiled": "11/24/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Greensboro, NC",
-    "region": "Region 10, Atlanta, Georgia",
-    "url": "https://www.nlrb.gov/case/10-CB-399983",
     "archivedAt": "2026-11-25T16:03:21.811Z"
   },
   {

@@ -275,19 +275,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "KIRO-TV, Inc.",
-    "caseNumber": "19-CA-397955",
-    "dateFiled": "10/27/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Seattle, WA",
-    "region": "Region 19, Seattle, Washington",
-    "url": "https://www.nlrb.gov/case/19-CA-397955",
-    "archivedAt": "2026-10-28T00:07:13.498Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "IAM District 751 Union Hall (The Boeing Company)",
     "caseNumber": "19-CB-397946",
     "dateFiled": "10/27/2026",
@@ -413,32 +400,6 @@
     "location": "Lansing, MI",
     "region": "Region 07, Detroit, Michigan",
     "url": "https://www.nlrb.gov/case/07-CA-397919",
-    "archivedAt": "2026-10-28T00:07:13.498Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "INTERNATIONAL  LONGSHOREMEN'S ASSOCIATION, LOCAL 1964",
-    "caseNumber": "22-CB-397914",
-    "dateFiled": "10/26/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Carteret, NJ",
-    "region": "Region 22, Newark, New Jersey",
-    "url": "https://www.nlrb.gov/case/22-CB-397914",
-    "archivedAt": "2026-10-28T00:07:13.498Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Pensacola Local Union #551 (United States Postal Service)",
-    "caseNumber": "15-CB-397901",
-    "dateFiled": "10/26/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Pensacola, FL",
-    "region": "Region 15, New Orleans, Louisiana",
-    "url": "https://www.nlrb.gov/case/15-CB-397901",
     "archivedAt": "2026-10-28T00:07:13.498Z"
   },
   {

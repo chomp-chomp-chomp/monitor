@@ -210,19 +210,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Universal Television",
-    "caseNumber": "13-RC-400650",
-    "dateFiled": "12/04/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "Chicago, IL",
-    "region": "Region 13, Chicago, Illinois",
-    "url": "https://www.nlrb.gov/case/13-RC-400650",
-    "archivedAt": "2026-12-07T16:02:51.904Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "The Glick Recovery Campus (The Centers)",
     "caseNumber": "08-RC-400654",
     "dateFiled": "12/04/2026",
@@ -322,19 +309,6 @@
     "location": "Danbury, CT",
     "region": "Region 01, Boston, Massachusetts",
     "url": "https://www.nlrb.gov/case/01-CA-400626",
-    "archivedAt": "2026-12-07T16:02:51.904Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "United States Postal Service",
-    "caseNumber": "15-CA-400609",
-    "dateFiled": "12/03/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Prescott, AR",
-    "region": "Region 15, New Orleans, Louisiana",
-    "url": "https://www.nlrb.gov/case/15-CA-400609",
     "archivedAt": "2026-12-07T16:02:51.904Z"
   },
   {
@@ -621,19 +595,6 @@
     "location": "Ferndale, WA",
     "region": "Region 19, Seattle, Washington",
     "url": "https://www.nlrb.gov/case/19-CA-400673",
-    "archivedAt": "2026-12-07T20:02:43.985Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Brock Civil LLC",
-    "caseNumber": "15-CA-400681",
-    "dateFiled": "12/04/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Santa Rosa Beach, FL",
-    "region": "Region 15, New Orleans, Louisiana",
-    "url": "https://www.nlrb.gov/case/15-CA-400681",
     "archivedAt": "2026-12-07T20:02:43.985Z"
   },
   {

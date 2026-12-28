@@ -106,19 +106,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Coastal Waste and Recycling",
-    "caseNumber": "12-CA-394554",
-    "dateFiled": "09/09/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Fort Myers, FL",
-    "region": "Region 12, Tampa, Florida",
-    "url": "https://www.nlrb.gov/case/12-CA-394554",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "First Student, Inc.",
     "caseNumber": "15-CA-394545",
     "dateFiled": "09/09/2026",
@@ -218,58 +205,6 @@
     "location": "Topeka, KS",
     "region": "Region 14, Saint Louis, Missouri",
     "url": "https://www.nlrb.gov/case/14-CA-394572",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Panola-Harrison Electric Cooperative, Inc.",
-    "caseNumber": "16-CA-394598",
-    "dateFiled": "09/09/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Houston, TX",
-    "region": "Region 16, Fort Worth, Texas",
-    "url": "https://www.nlrb.gov/case/16-CA-394598",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Associated Grocers of New England",
-    "caseNumber": "01-CA-394594",
-    "dateFiled": "09/09/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Pembroke, NH",
-    "region": "Region 01, Boston, Massachusetts",
-    "url": "https://www.nlrb.gov/case/01-CA-394594",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "General Motors",
-    "caseNumber": "16-CA-394583",
-    "dateFiled": "09/09/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Arlington, TX",
-    "region": "Region 16, Fort Worth, Texas",
-    "url": "https://www.nlrb.gov/case/16-CA-394583",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "First Student, Inc.",
-    "caseNumber": "15-CA-394592",
-    "dateFiled": "09/09/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Central, LA",
-    "region": "Region 15, New Orleans, Louisiana",
-    "url": "https://www.nlrb.gov/case/15-CA-394592",
     "archivedAt": "2026-09-11T00:10:08.312Z"
   },
   {
@@ -665,32 +600,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "American Postal Workers Union Local 240 (United States Postal Service)",
-    "caseNumber": "01-CB-394540",
-    "dateFiled": "09/08/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Norwalk, CT",
-    "region": "Region 01, Boston, Massachusetts",
-    "url": "https://www.nlrb.gov/case/01-CB-394540",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "North Houston Pole Line, a Quanta Company",
-    "caseNumber": "16-CA-394541",
-    "dateFiled": "09/08/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Houston, TX",
-    "region": "Region 16, Fort Worth, Texas",
-    "url": "https://www.nlrb.gov/case/16-CA-394541",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "APWU Local 28 (United States Postal Service)",
     "caseNumber": "19-CB-394437",
     "dateFiled": "09/08/2026",
@@ -712,19 +621,6 @@
     "location": "Ponce, PR",
     "region": "Region 12, Tampa, Florida",
     "url": "https://www.nlrb.gov/case/12-CB-394430",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Cedars-Sinai Medical Center",
-    "caseNumber": "31-CA-394499",
-    "dateFiled": "09/08/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Los Angeles, CA",
-    "region": "Region 31, Los Angeles, California",
-    "url": "https://www.nlrb.gov/case/31-CA-394499",
     "archivedAt": "2026-09-11T00:10:08.312Z"
   },
   {
@@ -795,32 +691,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "APWU Local 28 (United States Postal Service)",
-    "caseNumber": "19-CB-394437",
-    "dateFiled": "09/08/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Seattle, WA",
-    "region": "Region 19, Seattle, Washington",
-    "url": "https://www.nlrb.gov/case/19-CB-394437",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Unión Trabajadores de Muelles de Ponce, Local 1903(International Public Terminal)",
-    "caseNumber": "12-CB-394430",
-    "dateFiled": "09/08/2026",
-    "caseType": "CB",
-    "status": "Open",
-    "location": "Ponce, PR",
-    "region": "Region 12, Tampa, Florida",
-    "url": "https://www.nlrb.gov/case/12-CB-394430",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Greyhound Bus Lines",
     "caseNumber": "05-CA-394485",
     "dateFiled": "09/08/2026",
@@ -829,19 +699,6 @@
     "location": "Baltimore, MD",
     "region": "Region 05, Baltimore, Maryland",
     "url": "https://www.nlrb.gov/case/05-CA-394485",
-    "archivedAt": "2026-09-11T00:10:08.312Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "A-1 Ambulance Inc.",
-    "caseNumber": "19-RC-394440",
-    "dateFiled": "09/08/2026",
-    "caseType": "RC",
-    "status": "Open",
-    "location": "Butte, MT",
-    "region": "Region 19, Seattle, Washington",
-    "url": "https://www.nlrb.gov/case/19-RC-394440",
     "archivedAt": "2026-09-11T00:10:08.312Z"
   },
   {
@@ -1037,19 +894,6 @@
     "location": "Duluth, GA",
     "region": "Region 10, Atlanta, Georgia",
     "url": "https://www.nlrb.gov/case/10-CA-394624",
-    "archivedAt": "2026-09-11T16:03:59.430Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "The Pearl of Elgin",
-    "caseNumber": "13-CA-394632",
-    "dateFiled": "09/10/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Elgin, IL",
-    "region": "Region 13, Chicago, Illinois",
-    "url": "https://www.nlrb.gov/case/13-CA-394632",
     "archivedAt": "2026-09-11T16:03:59.430Z"
   },
   {

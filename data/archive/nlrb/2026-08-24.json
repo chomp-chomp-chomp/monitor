@@ -535,19 +535,6 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
-    "caseName": "Recreational Equipment, Inc.",
-    "caseNumber": "08-CA-393435",
-    "dateFiled": "08/24/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Beachwood, OH",
-    "region": "Region 08, Cleveland, Ohio",
-    "url": "https://www.nlrb.gov/case/08-CA-393435",
-    "archivedAt": "2026-08-24T20:06:05.378Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
     "caseName": "Hensel Phelps Construction Co.",
     "caseNumber": "27-CA-393433",
     "dateFiled": "08/24/2026",
@@ -725,19 +712,6 @@
     "location": "Evanston, IL",
     "region": "Region 13, Chicago, Illinois",
     "url": "https://www.nlrb.gov/case/13-RC-393455",
-    "archivedAt": "2026-08-24T20:06:05.378Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Filtran, LLC d/b/a Filtran Filtration Group",
-    "caseNumber": "13-CA-393457",
-    "dateFiled": "08/24/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Des Plaines, IL",
-    "region": "Region 13, Chicago, Illinois",
-    "url": "https://www.nlrb.gov/case/13-CA-393457",
     "archivedAt": "2026-08-24T20:06:05.378Z"
   },
   {

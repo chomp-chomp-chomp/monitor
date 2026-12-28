@@ -14,7 +14,8 @@ hours (6x/day) and, for each registered source:
 1. Fetches the source's public report (politely — sequential requests with
    a delay between pages, capped page count).
 2. Diffs the fetched case numbers against a ledger of previously-seen case
-   numbers (`data/seen/<source>.json`), so only genuinely new filings surface.
+   numbers (`data/seen/<source>.json`), deduplicating by case number within
+   each fetch so only genuinely new filings surface.
 3. Appends new filings to a daily archive file
    (`data/archive/<source>/<YYYY-MM-DD>.json`), and regenerates a browsable
    HTML archive under `docs/archive/<source>/`.
@@ -26,18 +27,22 @@ hours (6x/day) and, for each registered source:
    time.
 5. Rebuilds a consolidated, fetchable JSON index at
    `docs/search-index/<source>.json` — every archived record for that
-   source flattened into one array (newest first), plus `earliestArchivedDate`
+   source flattened into one array (newest first, one row per case number),
+   plus `earliestArchivedDate`
    and `sourceUrl`. Meant for external consumers (e.g. a search page on
    another site) that want the whole dataset in one request instead of
    walking per-day archive files themselves.
 6. Rebuilds a rolling 7-day digest at `docs/digest/<source>.json` —
-   everything archived in the trailing week, plus a count by case type.
+   unique cases picked up by the monitor in the trailing week (by
+   `archivedAt`, not `dateFiled`), plus a count by case type.
    Recomputed every run (not just once a week), so "weekly" describes the
    window, not the update cadence — it's never more than one run-cycle
    stale. Public and fetchable, same as the search index; this is what
    `chom.ps/filings/nlrb` uses for its "this week" summary instead of
    depending on a claude.ai artifact (those require a Claude account to
    view even when "shared publicly" — there's no truly anonymous view).
+   The search index, digest and recently-seen view also defensively deduplicate
+   archived records by case number.
 7. Sends **one** email (via [Resend](https://resend.com)) only if at least
    one source has new filings — quiet runs send nothing. The email has a
    readable HTML table, a CSV attachment of the new rows, and links back to
