@@ -6,6 +6,7 @@ const env = {
   WORKER_BASE_URL: 'https://nlrb-signup.logjam.workers.dev',
   ALLOWED_ORIGIN: 'https://chom.ps',
   OWNER_EMAIL: 'filings@chom.ps',
+  DASHBOARD_URL: 'https://chom.ps/filings/nlrb/',
   RESEND_SEGMENT_ID: 'fake-segment-id',
   RESEND_API_KEY: 'fake-resend-key',
   APPROVAL_SECRET: 'test-secret-do-not-use-in-prod',
@@ -125,6 +126,8 @@ test('full flow: request -> owner approves -> requester confirms -> added to seg
     const approveRes = await worker.fetch(new Request(approveUrl), env);
     assert.equal(approveRes.status, 200);
     assert.equal(confirmEmailTo, 'grace@example.test');
+    assert.match(confirmEmailHtml, /chom\.ps\/filings\/nlrb/);
+    assert.match(confirmEmailHtml, /filings@chom\.ps/);
     assert.equal(contactCalls.length, 0);
 
     // 3. Requester confirms -> now (and only now) added to the segment.

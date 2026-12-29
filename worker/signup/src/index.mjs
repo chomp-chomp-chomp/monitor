@@ -215,6 +215,10 @@ async function handleApprove(url, env) {
         <a href="${confirmUrl}" style="padding:10px 18px;background:#e73b42;color:#fff;text-decoration:none;border-radius:6px;">Confirm subscription</a>
       </p>
       <p style="color:#7d7d7d;font-size:12px;margin-top:20px;">If you didn't request this, you can ignore this email - you won't be subscribed unless you click the link above.</p>
+      <p style="color:#7d7d7d;font-size:12px;margin-top:20px;border-top:1px solid #e0e0e0;padding-top:16px;">
+        See the filings this covers at <a href="${env.DASHBOARD_URL}" style="color:#e73b42;">${escapeHtml(env.DASHBOARD_URL)}</a>.
+        Questions? <a href="mailto:${env.OWNER_EMAIL}" style="color:#e73b42;">${escapeHtml(env.OWNER_EMAIL)}</a>
+      </p>
     `,
   });
 
