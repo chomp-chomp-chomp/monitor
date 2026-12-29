@@ -1,43 +1,127 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-29T16:02:51.556Z",
-  "lastSuccessfulCheckAt": "2026-12-29T16:02:51.556Z",
+  "checkedAt": "2026-12-29T20:02:34.299Z",
+  "lastSuccessfulCheckAt": "2026-12-29T20:02:34.299Z",
   "records": [
     {
       "source": "nlrb",
       "sourceLabel": "NLRB",
-      "caseName": "APWU Local 89 (USPS)",
-      "caseNumber": "04-CB-402156",
+      "caseName": "Morrison Healthcare & Compass Group",
+      "caseNumber": "15-CA-402187",
+      "dateFiled": "12/29/2026",
+      "caseType": "CA",
+      "status": "Open",
+      "location": "Marrero, LA",
+      "region": "Region 15, New Orleans, Louisiana",
+      "url": "https://www.nlrb.gov/case/15-CA-402187"
+    },
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "Mueller Brass",
+      "caseNumber": "07-CA-402193",
+      "dateFiled": "12/29/2026",
+      "caseType": "CA",
+      "status": "Open",
+      "location": "Port Huron, MI",
+      "region": "Region 07, Detroit, Michigan",
+      "url": "https://www.nlrb.gov/case/07-CA-402193"
+    },
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "PPL Electric Utilities",
+      "caseNumber": "04-CA-402203",
+      "dateFiled": "12/29/2026",
+      "caseType": "CA",
+      "status": "Open",
+      "location": "Allentown, PA",
+      "region": "Region 04, Philadelphia, Pennsylvania",
+      "url": "https://www.nlrb.gov/case/04-CA-402203"
+    },
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "United Parcel Service, Inc.",
+      "caseNumber": "14-CA-402216",
+      "dateFiled": "12/29/2026",
+      "caseType": "CA",
+      "status": "Open",
+      "location": "Lenexa, KS",
+      "region": "Region 14, Saint Louis, Missouri",
+      "url": "https://www.nlrb.gov/case/14-CA-402216"
+    },
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "United States Postal Service",
+      "caseNumber": "19-CA-402214",
+      "dateFiled": "12/29/2026",
+      "caseType": "CA",
+      "status": "Open",
+      "location": "Bellevue, WA",
+      "region": "Region 19, Seattle, Washington",
+      "url": "https://www.nlrb.gov/case/19-CA-402214"
+    },
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "GLYS-WNY",
+      "caseNumber": "03-RC-402217",
+      "dateFiled": "12/29/2026",
+      "caseType": "RC",
+      "status": "Open",
+      "location": "Buffalo, NY",
+      "region": "Region 03, Buffalo, New York",
+      "url": "https://www.nlrb.gov/case/03-RC-402217"
+    },
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "National Association of Letter Carriers (United States Postal Service)",
+      "caseNumber": "19-CB-402218",
       "dateFiled": "12/29/2026",
       "caseType": "CB",
       "status": "Open",
-      "location": "Philadelphia, PA",
-      "region": "Region 04, Philadelphia, Pennsylvania",
-      "url": "https://www.nlrb.gov/case/04-CB-402156"
+      "location": "Bellevue, WA",
+      "region": "Region 19, Seattle, Washington",
+      "url": "https://www.nlrb.gov/case/19-CB-402218"
     },
     {
       "source": "nlrb",
       "sourceLabel": "NLRB",
-      "caseName": "Kymera International",
-      "caseNumber": "07-CA-402163",
+      "caseName": "St. Vincent Hospital",
+      "caseNumber": "01-CA-402222",
       "dateFiled": "12/29/2026",
       "caseType": "CA",
       "status": "Open",
-      "location": "Detroit, MI",
-      "region": "Region 07, Detroit, Michigan",
-      "url": "https://www.nlrb.gov/case/07-CA-402163"
+      "location": "Worcester, MA",
+      "region": "Region 01, Boston, Massachusetts",
+      "url": "https://www.nlrb.gov/case/01-CA-402222"
     },
     {
       "source": "nlrb",
       "sourceLabel": "NLRB",
-      "caseName": "Associated Communications & Research Services d/b/a ACRS, and Express Services, Inc., as joint employers",
-      "caseNumber": "14-CA-402173",
+      "caseName": "Teamsters Local 289 (Bimbo Bakeries)",
+      "caseNumber": "18-CB-402188",
+      "dateFiled": "12/29/2026",
+      "caseType": "CB",
+      "status": "Open",
+      "location": "Fergus Falls, MN",
+      "region": "Region 18, Minneapolis, Minnesota",
+      "url": "https://www.nlrb.gov/case/18-CB-402188"
+    },
+    {
+      "source": "nlrb",
+      "sourceLabel": "NLRB",
+      "caseName": "WIS International",
+      "caseNumber": "27-CA-402204",
       "dateFiled": "12/29/2026",
       "caseType": "CA",
       "status": "Open",
-      "location": "Oklahoma City, OK",
-      "region": "Region 14, Saint Louis, Missouri",
-      "url": "https://www.nlrb.gov/case/14-CA-402173"
+      "location": "Colorado Springs, CO",
+      "region": "Region 27, Denver, Colorado",
+      "url": "https://www.nlrb.gov/case/27-CA-402204"
     }
   ]
 }
