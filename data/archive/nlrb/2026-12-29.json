@@ -167,5 +167,44 @@
     "region": "Region 32, Oakland, California",
     "url": "https://www.nlrb.gov/case/32-CA-402146",
     "archivedAt": "2026-12-29T04:08:31.435Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "APWU Local 89 (USPS)",
+    "caseNumber": "04-CB-402156",
+    "dateFiled": "12/29/2026",
+    "caseType": "CB",
+    "status": "Open",
+    "location": "Philadelphia, PA",
+    "region": "Region 04, Philadelphia, Pennsylvania",
+    "url": "https://www.nlrb.gov/case/04-CB-402156",
+    "archivedAt": "2026-12-29T16:02:51.556Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Kymera International",
+    "caseNumber": "07-CA-402163",
+    "dateFiled": "12/29/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Detroit, MI",
+    "region": "Region 07, Detroit, Michigan",
+    "url": "https://www.nlrb.gov/case/07-CA-402163",
+    "archivedAt": "2026-12-29T16:02:51.556Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Associated Communications & Research Services d/b/a ACRS, and Express Services, Inc., as joint employers",
+    "caseNumber": "14-CA-402173",
+    "dateFiled": "12/29/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Oklahoma City, OK",
+    "region": "Region 14, Saint Louis, Missouri",
+    "url": "https://www.nlrb.gov/case/14-CA-402173",
+    "archivedAt": "2026-12-29T16:02:51.556Z"
   }
 ]
