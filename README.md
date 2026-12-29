@@ -262,3 +262,13 @@ RESEND_API_KEY=... NOTIFY_EMAIL_TO=... NOTIFY_EMAIL_FROM=... npm start
 Running locally writes to `data/` and `docs/` in your working copy just
 like the workflow does — useful for testing a source's parser against the
 live site before pushing.
+
+To see what every outbound email looks like (personal, failure, broadcast,
+and both signup-flow emails) without sending anything real:
+
+```bash
+node scripts/preview-emails.mjs [outDir]
+```
+
+Writes one HTML file per email to `outDir` (default `./email-previews/`) —
+open them in a browser.
