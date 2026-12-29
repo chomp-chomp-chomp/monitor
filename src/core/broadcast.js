@@ -60,9 +60,8 @@ function buildBroadcastHtml(records, dashboardUrl) {
       ${forwardLine}
     </p>
     <p style="margin:0 0 10px;font-size:12px;">
-      You're receiving this because you asked to be notified of new NLRB filings. There's no fixed
-      schedule &mdash; we only email when something's actually new, so it could be several times a
-      week or quiet for a stretch.
+      You're receiving this because you asked to be notified of new NLRB filings. Checked every 4
+      hours; emailed only when there's something new.
       <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${BRAND.text};text-decoration:underline;font-weight:600;">Unsubscribe</a>
     </p>
     <p style="margin:0 0 8px;">
