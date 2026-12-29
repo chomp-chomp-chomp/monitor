@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { uniqueCases } from './records.js';
+import { loadLatest } from './latest.js';
 
 const ARCHIVE_DIR = path.resolve('data/archive');
 const DOCS_DIR = path.resolve('docs');
@@ -34,12 +35,17 @@ export async function buildSearchIndex(sourceId, sourceLabel, sourceUrl) {
   const trimmedRecords = records.map(({ source, sourceLabel, ...rest }) => rest);
 
   const earliestArchivedDate = files.length > 0 ? files[0].replace('.json', '') : null;
+  const latest = await loadLatest(sourceId);
 
   const index = {
     sourceId,
     sourceLabel,
     sourceUrl,
     generatedAt: new Date().toISOString(),
+    // Distinct from generatedAt: this only moves forward on an actual
+    // successful fetch, so it stays truthful during an outage even though
+    // this file (built from already-archived data) keeps regenerating.
+    lastSuccessfulCheckAt: latest?.lastSuccessfulCheckAt ?? null,
     earliestArchivedDate,
     recordCount: trimmedRecords.length,
     records: trimmedRecords,

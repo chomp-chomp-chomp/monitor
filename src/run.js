@@ -3,7 +3,7 @@ import { sources } from './sources/index.js';
 import { uniqueCases } from './core/records.js';
 import { loadLedger, saveLedger } from './core/ledger.js';
 import { appendToArchive, getRecentRecords } from './core/archive.js';
-import { saveLatest } from './core/latest.js';
+import { saveLatest, loadLatest } from './core/latest.js';
 import { generateArchivePages } from './core/dashboard.js';
 import { regenerateViews } from './core/views.js';
 import { sendNewFilingsEmail, sendFailureEmail } from './core/email.js';
@@ -23,6 +23,12 @@ async function runSource(source) {
   const runAt = new Date();
   const { caseNumbers, isBootstrap } = await loadLedger(source.id);
   const seenCaseNumbers = new Set(Object.keys(caseNumbers));
+  // "checkedAt" marks every attempt, success or failure, so the dashboard
+  // always reflects the most recent run. "lastSuccessfulCheckAt" only moves
+  // forward on an actual successful fetch, carried over from the previous
+  // run's snapshot when this one fails, so a page build during an outage
+  // doesn't make it look like NLRB was just checked successfully.
+  const previousLatest = await loadLatest(source.id);
 
   let rows;
   try {
@@ -33,6 +39,7 @@ async function runSource(source) {
     await saveLatest(source.id, {
       ok: false,
       checkedAt: runAt.toISOString(),
+      lastSuccessfulCheckAt: previousLatest?.lastSuccessfulCheckAt ?? null,
       error: err.message,
     });
     await summarize(`- **${source.label}**: FAILED — ${err.message}`);
@@ -49,6 +56,7 @@ async function runSource(source) {
     await saveLatest(source.id, {
       ok: true,
       checkedAt: runAt.toISOString(),
+      lastSuccessfulCheckAt: runAt.toISOString(),
       records: [],
       bootstrap: true,
       seededCount: rows.length,
@@ -72,6 +80,7 @@ async function runSource(source) {
   await saveLatest(source.id, {
     ok: true,
     checkedAt: runAt.toISOString(),
+    lastSuccessfulCheckAt: runAt.toISOString(),
     records: newRecords,
   });
   await generateArchivePages(source.id, source.label);
