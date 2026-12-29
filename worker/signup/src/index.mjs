@@ -8,16 +8,15 @@
 // anywhere except inside short-lived, HMAC-signed tokens embedded in the
 // email links themselves - there is no database.
 
+// Shares the site's branded email shell/colors with the rest of the
+// pipeline. Safe to import here even though emailTheme.js also exports a
+// base64() helper that uses Node's Buffer (unavailable in the Workers
+// runtime) - that reference only resolves if base64() is actually called,
+// which nothing in this worker does.
+import { BRAND, escapeHtml, emailShell } from '../../../src/core/emailTheme.js';
+
 const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const RESEND_API_BASE = 'https://api.resend.com';
-
-function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 function corsHeaders(env) {
   return {
@@ -176,16 +175,20 @@ async function handleRequestSubmission(request, env) {
   await sendResendEmail(env, {
     to: env.OWNER_EMAIL,
     subject: `Filing alerts request: ${name}`,
-    html: `
+    html: emailShell(
+      `
+      <p style="margin:0 0 20px;color:${BRAND.textMuted};">New request for filing alerts.</p>
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
       <p><strong>Email:</strong> ${escapeHtml(email)}</p>
       <p><strong>Requested:</strong> ${escapeHtml(requestedAtFormatted)}</p>
       <p style="margin-top:20px;">
-        <a href="${approveUrl}" style="padding:10px 18px;background:#e73b42;color:#fff;text-decoration:none;border-radius:6px;margin-right:10px;">Approve</a>
-        <a href="${declineUrl}" style="padding:10px 18px;border:1px solid #7d7d7d;color:#353535;text-decoration:none;border-radius:6px;">Decline</a>
+        <a href="${approveUrl}" style="padding:10px 18px;background:${BRAND.accent};color:#fff;text-decoration:none;border-radius:6px;margin-right:10px;">Approve</a>
+        <a href="${declineUrl}" style="padding:10px 18px;border:1px solid ${BRAND.textMuted};color:${BRAND.text};text-decoration:none;border-radius:6px;">Decline</a>
       </p>
-      <p style="color:#7d7d7d;font-size:12px;margin-top:20px;">Approving sends them a confirmation link - they aren't added until they click it.</p>
+      <p style="color:${BRAND.textMuted};font-size:12px;margin-top:20px;">Approving sends them a confirmation link - they aren't added until they click it.</p>
     `,
+      ['NLRB']
+    ),
   });
 
   return jsonResponse(env, { ok: true });
@@ -208,18 +211,21 @@ async function handleApprove(url, env) {
   await sendResendEmail(env, {
     to: payload.email,
     subject: 'Confirm your NLRB filing alerts subscription',
-    html: `
+    html: emailShell(
+      `
       <p>Hi ${escapeHtml(payload.name)},</p>
       <p>Your request for NLRB filing alerts has been approved. Click below to confirm and start receiving them.</p>
       <p style="margin-top:20px;">
-        <a href="${confirmUrl}" style="padding:10px 18px;background:#e73b42;color:#fff;text-decoration:none;border-radius:6px;">Confirm subscription</a>
+        <a href="${confirmUrl}" style="padding:10px 18px;background:${BRAND.accent};color:#fff;text-decoration:none;border-radius:6px;">Confirm subscription</a>
       </p>
-      <p style="color:#7d7d7d;font-size:12px;margin-top:20px;">If you didn't request this, you can ignore this email - you won't be subscribed unless you click the link above.</p>
-      <p style="color:#7d7d7d;font-size:12px;margin-top:20px;border-top:1px solid #e0e0e0;padding-top:16px;">
-        See the filings this covers at <a href="${env.DASHBOARD_URL}" style="color:#e73b42;">${escapeHtml(env.DASHBOARD_URL)}</a>.
-        Questions? <a href="mailto:${env.OWNER_EMAIL}" style="color:#e73b42;">${escapeHtml(env.OWNER_EMAIL)}</a>
+      <p style="color:${BRAND.textMuted};font-size:12px;margin-top:20px;">If you didn't request this, you can ignore this email - you won't be subscribed unless you click the link above.</p>
+      <p style="color:${BRAND.textMuted};font-size:12px;margin-top:20px;border-top:1px solid ${BRAND.border};padding-top:16px;">
+        See the filings this covers at <a href="${env.DASHBOARD_URL}" style="color:${BRAND.accent};">${escapeHtml(env.DASHBOARD_URL)}</a>.
+        Questions? <a href="mailto:${env.OWNER_EMAIL}" style="color:${BRAND.accent};">${escapeHtml(env.OWNER_EMAIL)}</a>
       </p>
     `,
+      ['NLRB']
+    ),
   });
 
   return htmlResponse(
