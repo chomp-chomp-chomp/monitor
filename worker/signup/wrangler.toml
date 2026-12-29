@@ -1,0 +1,19 @@
+name = "nlrb-signup"
+main = "src/index.mjs"
+compatibility_date = "2025-01-01"
+account_id = "8edc651d9aeaa8e025757d6248379603"
+
+[vars]
+WORKER_BASE_URL = "https://nlrb-signup.logjam.workers.dev"
+ALLOWED_ORIGIN = "https://chom.ps"
+OWNER_EMAIL = "filings@chom.ps"
+# Set to the real "NLRB Filing Alerts" segment ID (or a one-person test
+# segment while trying this out) - see README.md before going live.
+RESEND_SEGMENT_ID = ""
+
+# Secrets (never in this file - set via `wrangler secret put <NAME>`):
+#   RESEND_API_KEY   - a Full access Resend API key (same requirement as
+#                       the monitor repo's broadcast feature)
+#   APPROVAL_SECRET  - a long random string signing the approve/decline/
+#                       confirm links; nothing to remember, just generate
+#                       one (e.g. `openssl rand -hex 32`) and store it

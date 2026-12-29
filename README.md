@@ -242,6 +242,16 @@ variable). Nothing else needs to change — there's no schema migration or
 workflow restructuring to undo, since this feature is purely additive and
 gated behind that one switch.
 
+## Signup approval worker (optional)
+
+A small Cloudflare Worker, separate from everything above, backs the
+"Request filing alerts" form on the chom.ps filings page: it emails the
+owner for approval, then the requester for confirmation, and only adds
+them to the Resend segment once both have happened. See
+[`worker/signup/README.md`](worker/signup/README.md) for setup, configuration,
+and safe-testing steps. It has its own test suite (`test/signupWorker.test.js`,
+included in `npm test`) and no shared state with the rest of this repo.
+
 ## Local development
 
 ```bash
