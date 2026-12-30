@@ -147,6 +147,27 @@ To add a source:
 Nothing else changes — diffing, archiving, the dashboard, and email all
 pick it up automatically.
 
+### FCC ECFS
+
+`src/sources/fcc-ecfs.js` tracks the FCC's Electronic Comment Filing
+System — not just rulemaking comments, but real adjudicatory/enforcement
+filings between private parties too. Scoped to `Enforcement Bureau` by
+default via `FCC_ECFS_BUREAU` (a bureau name or code) — unlike NLRB's case
+numbers, ECFS has no server-side bureau filter (confirmed by testing every
+plausible parameter name), so this is applied client-side after fetching,
+which is why `MAX_PAGES` in that file is higher than NLRB's: most fetched
+pages get discarded, not kept. `FCC_ECFS_PROCEEDINGS` optionally scopes to
+one specific docket instead (a real, working server-side filter). Set
+`FCC_ECFS_API_KEY` (free, instant signup at
+[api.data.gov/signup](https://api.data.gov/signup/)) before relying on this
+for real — it defaults to the shared `DEMO_KEY`, rate-limited to 40
+calls/hour across every other DEMO_KEY user, not this project alone.
+
+Registering a new source here does **not** automatically add it to the
+subscriber broadcast (see below) — that needs its own explicit opt-in via
+`BROADCAST_SOURCES`, so existing subscribers never start receiving a
+different source's content just because it was added to the pipeline.
+
 ## Subscriber broadcasts (optional, opt-in)
 
 Separate from the personal email above, the monitor can also notify a
@@ -197,6 +218,7 @@ itself isn't read by this code, only its ID is), then add:
 | Variable | `RESEND_BROADCAST_SEGMENT_ID` | The Segment's ID from the Resend dashboard. |
 | Variable | `BROADCAST_ENABLED` | Must be the literal string `true` to send anything at all. Unset/anything else = fully inert. |
 | Variable | `BROADCAST_DRY_RUN` | `true` to compute and log what *would* be sent (subject, record count) without making any network call. |
+| Variable | `BROADCAST_SOURCES` | Comma-separated source ids allowed to broadcast to this segment. Defaults to `nlrb` only — a source has to be explicitly added here, so registering a new one in `src/sources/index.js` never silently starts sending its content to subscribers who opted into a different one. |
 
 ### Safe testing procedure
 

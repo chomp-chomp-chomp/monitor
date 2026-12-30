@@ -37,16 +37,34 @@ const exists = async (file) => {
  * (api.resend.com/emails), and the single create-and-send broadcast call
  * (api.resend.com/broadcasts with send:true). Nothing real is ever sent.
  */
+function fccFiling(idSubmission) {
+  return {
+    id_submission: idSubmission,
+    date_received: '2026-01-01T00:00:00.000Z',
+    submissiontype: { short: 'ORDER' },
+    filingstatus: { description: 'DISSEMINATED' },
+    filers: [{ name: 'Enforcement Bureau' }],
+    bureaus: [{ code: 'EB', name: 'Enforcement Bureau' }],
+    proceedings: [{ name: '00-TEST', description: 'Test v. Example' }],
+  };
+}
+
 function makeRunner(root) {
-  return (pages, { broadcastEnabled = 'false', dryRun = 'false', failBroadcast = false } = {}) => {
+  return (pages, { broadcastEnabled = 'false', dryRun = 'false', failBroadcast = false, fccFilings = [], broadcastSources } = {}) => {
     const script = `
       import { writeFile } from 'node:fs/promises';
       const pages = ${JSON.stringify(pages.map(cards))};
       const failBroadcast = ${JSON.stringify(Boolean(failBroadcast))};
+      const fccFilings = ${JSON.stringify(fccFilings)};
       globalThis.fetch = async (url, options) => {
         const target = new URL(url);
         if (target.hostname === 'www.nlrb.gov') {
           return new Response(pages[Number(target.searchParams.get('page'))] ?? '');
+        }
+        if (target.hostname === 'publicapi.fcc.gov') {
+          // FCC source is registered alongside NLRB - quiet unless a test
+          // explicitly supplies filings via fccFilings.
+          return Response.json({ filing: fccFilings });
         }
         if (target.hostname === 'api.resend.com') {
           if (target.pathname === '/emails') {
@@ -77,6 +95,7 @@ function makeRunner(root) {
         BROADCAST_DRY_RUN: dryRun,
         RESEND_BROADCAST_API_KEY: 'fake-broadcast-key',
         RESEND_BROADCAST_SEGMENT_ID: 'fake-segment-id',
+        ...(broadcastSources ? { BROADCAST_SOURCES: broadcastSources } : {}),
       },
     });
   };
@@ -139,6 +158,33 @@ test('new filings produce a broadcast with the unsubscribe tag and no stray addr
 
     const personalEmail = JSON.parse(await readFile(path.join(root, 'email.json'), 'utf8'));
     assert.match(personalEmail.subject, /^2 new filings/); // personal email unaffected by the broadcast
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('a new source (FCC ECFS) never broadcasts to the existing NLRB subscriber segment unless explicitly opted in', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'broadcast-test-'));
+  try {
+    const run = makeRunner(root);
+    run([[1]], { fccFilings: [fccFiling('existing-1')] }); // bootstrap both sources (NLRB needs >=1 case to bootstrap cleanly)
+
+    // FCC has a genuinely new filing, broadcast is enabled - but
+    // BROADCAST_SOURCES defaults to NLRB only, so subscribers who opted
+    // into "NLRB Filing Alerts" must not receive this.
+    const result = run([[1]], { broadcastEnabled: 'true', fccFilings: [fccFiling('existing-1'), fccFiling('new-1')] });
+    assert.equal(result.status, 0, result.stderr + result.stdout);
+    assert.match(result.stdout, /FCC ECFS.*1 new filing/s);
+    assert.equal(await exists(path.join(root, 'broadcast.json')), false);
+
+    // Explicitly opting FCC in does broadcast it.
+    const optedInResult = run([[1]], {
+      broadcastEnabled: 'true',
+      broadcastSources: 'nlrb,fcc-ecfs',
+      fccFilings: [fccFiling('existing-1'), fccFiling('new-1'), fccFiling('new-2')],
+    });
+    assert.equal(optedInResult.status, 0, optedInResult.stderr + optedInResult.stdout);
+    assert.match(optedInResult.stdout, /FCC ECFS.*broadcast: sent 1 filing/s);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

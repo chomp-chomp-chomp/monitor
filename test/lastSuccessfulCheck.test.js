@@ -27,6 +27,10 @@ function run(root, { fail, page }) {
       if (target.hostname === 'www.nlrb.gov') {
         return new Response(${JSON.stringify(fail ? '<html>no filings here</html>' : page)});
       }
+      if (target.hostname === 'publicapi.fcc.gov') {
+        // FCC source is registered alongside NLRB but not under test here.
+        return Response.json({ filing: [] });
+      }
       if (target.hostname === 'api.resend.com') {
         return Response.json({ id: 'fake' });
       }
