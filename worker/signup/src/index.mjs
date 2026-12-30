@@ -194,8 +194,58 @@ async function handleRequestSubmission(request, env) {
   return jsonResponse(env, { ok: true });
 }
 
-async function handleApprove(url, env) {
+// A plain form whose only job is to turn a GET into a real user click
+// before anything happens. Email link-scanners (Microsoft Safe Links,
+// Proofpoint, Mimecast, and similar "time-of-click" protection) fetch
+// every link in an inbox automatically to check it for phishing/malware -
+// sometimes repeatedly, on an ongoing basis, not just once at delivery.
+// A GET that sends an email or adds a contact as a side effect gets
+// triggered by those scanners with no human involved at all. Keeping GET
+// read-only and requiring an explicit button click (a POST) is the
+// standard fix - scanners don't submit forms or run the JS that would be
+// needed to fake one.
+function actionFormPage({ title, description, buttonLabel, action, token }) {
+  return htmlResponse(`
+    <h1>${escapeHtml(title)}</h1>
+    <p>${description}</p>
+    <form method="POST" action="${escapeHtml(action)}" style="margin-top:20px;">
+      <input type="hidden" name="token" value="${escapeHtml(token)}">
+      <button type="submit" style="padding:10px 18px;background:${BRAND.accent};color:#fff;border:none;border-radius:6px;font-size:14px;cursor:pointer;">${escapeHtml(buttonLabel)}</button>
+    </form>
+  `);
+}
+
+async function readTokenFromForm(request) {
+  const contentType = request.headers.get('Content-Type') || '';
+  if (contentType.includes('application/x-www-form-urlencoded')) {
+    const params = new URLSearchParams(await request.text());
+    return params.get('token');
+  }
+  try {
+    const form = await request.formData();
+    return form.get('token');
+  } catch {
+    return null;
+  }
+}
+
+async function showApprovePage(url, env) {
   const payload = await verifyToken(env.APPROVAL_SECRET, url.searchParams.get('token'));
+  if (!payload || payload.purpose !== 'owner-approval') {
+    return htmlResponse('<h1>Link expired or invalid</h1><p>This approval link is no longer valid.</p>', 400);
+  }
+  return actionFormPage({
+    title: 'Approve filing alerts request?',
+    description: `${escapeHtml(payload.name)} (${escapeHtml(payload.email)}) asked to receive NLRB filing alerts. Approving sends them a confirmation link - they aren't added until they click it.`,
+    buttonLabel: 'Approve',
+    action: '/approve',
+    token: url.searchParams.get('token'),
+  });
+}
+
+async function handleApprove(request, env) {
+  const token = await readTokenFromForm(request);
+  const payload = await verifyToken(env.APPROVAL_SECRET, token);
   if (!payload || payload.purpose !== 'owner-approval') {
     return htmlResponse('<h1>Link expired or invalid</h1><p>This approval link is no longer valid.</p>', 400);
   }
@@ -234,6 +284,9 @@ async function handleApprove(url, env) {
 }
 
 async function handleDecline(url, env) {
+  // No side effect beyond showing this page - nothing is sent or added,
+  // so an automated scanner fetching this link causes no harm. Left as a
+  // plain GET.
   const payload = await verifyToken(env.APPROVAL_SECRET, url.searchParams.get('token'));
   if (!payload || payload.purpose !== 'owner-decline') {
     return htmlResponse('<h1>Link expired or invalid</h1><p>This link is no longer valid.</p>', 400);
@@ -241,8 +294,23 @@ async function handleDecline(url, env) {
   return htmlResponse('<h1>Declined</h1><p>No email was sent and nothing was added.</p>');
 }
 
-async function handleConfirm(url, env) {
+async function showConfirmPage(url, env) {
   const payload = await verifyToken(env.APPROVAL_SECRET, url.searchParams.get('token'));
+  if (!payload || payload.purpose !== 'subscriber-confirm') {
+    return htmlResponse('<h1>Link expired or invalid</h1><p>This confirmation link is no longer valid - please submit a new request.</p>', 400);
+  }
+  return actionFormPage({
+    title: 'Confirm your subscription',
+    description: 'Click below to start receiving NLRB filing alerts.',
+    buttonLabel: 'Confirm subscription',
+    action: '/confirm',
+    token: url.searchParams.get('token'),
+  });
+}
+
+async function handleConfirm(request, env) {
+  const token = await readTokenFromForm(request);
+  const payload = await verifyToken(env.APPROVAL_SECRET, token);
   if (!payload || payload.purpose !== 'subscriber-confirm') {
     return htmlResponse('<h1>Link expired or invalid</h1><p>This confirmation link is no longer valid - please submit a new request.</p>', 400);
   }
@@ -265,13 +333,19 @@ export default {
       return handleRequestSubmission(request, env);
     }
     if (request.method === 'GET' && url.pathname === '/approve') {
-      return handleApprove(url, env);
+      return showApprovePage(url, env);
+    }
+    if (request.method === 'POST' && url.pathname === '/approve') {
+      return handleApprove(request, env);
     }
     if (request.method === 'GET' && url.pathname === '/decline') {
       return handleDecline(url, env);
     }
     if (request.method === 'GET' && url.pathname === '/confirm') {
-      return handleConfirm(url, env);
+      return showConfirmPage(url, env);
+    }
+    if (request.method === 'POST' && url.pathname === '/confirm') {
+      return handleConfirm(request, env);
     }
     return new Response('Not found', { status: 404 });
   },

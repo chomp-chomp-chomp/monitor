@@ -29,6 +29,26 @@ function extractLink(html, path) {
   return m ? m[1].replace(/&amp;/g, '&') : null;
 }
 
+// Extracts the token embedded in the action-confirmation page's hidden
+// form field (what a GET on /approve or /confirm renders).
+function extractFormToken(html) {
+  const m = html.match(/name="token" value="([^"]+)"/);
+  return m ? m[1].replace(/&amp;/g, '&') : null;
+}
+
+// Simulates clicking the button on an action-confirmation page: a real
+// browser form POST, not a fetch/XHR call.
+function postToken(path, token, env) {
+  return worker.fetch(
+    new Request(`https://nlrb-signup.logjam.workers.dev${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `token=${encodeURIComponent(token)}`,
+    }),
+    env
+  );
+}
+
 test('submitting a request emails the owner with working approve/decline links, and nothing is subscribed yet', async () => {
   await withMockedFetch(
     (url) => {
@@ -122,18 +142,33 @@ test('full flow: request -> owner approves -> requester confirms -> added to seg
     const declineUrl = extractLink(ownerEmailHtml, '/decline');
     assert.ok(approveUrl && declineUrl);
 
-    // 2. Owner approves -> requester gets a confirm email, nobody added yet.
-    const approveRes = await worker.fetch(new Request(approveUrl), env);
+    // 2a. GET on the approve link only renders a confirmation page - an
+    // email scanner prefetching this link must never trigger a send.
+    const approvePageRes = await worker.fetch(new Request(approveUrl), env);
+    assert.equal(approvePageRes.status, 200);
+    assert.equal(confirmEmailTo, undefined);
+    const approveToken = extractFormToken(await approvePageRes.text());
+    assert.ok(approveToken);
+
+    // 2b. Only the actual button-click (POST) sends the confirm email.
+    const approveRes = await postToken('/approve', approveToken, env);
     assert.equal(approveRes.status, 200);
     assert.equal(confirmEmailTo, 'grace@example.test');
     assert.match(confirmEmailHtml, /chom\.ps\/filings\/nlrb/);
     assert.match(confirmEmailHtml, /filings@chom\.ps/);
     assert.equal(contactCalls.length, 0);
 
-    // 3. Requester confirms -> now (and only now) added to the segment.
+    // 3a. Same for confirm: GET only renders the page, no segment add yet.
     const confirmUrl = extractLink(confirmEmailHtml, '/confirm');
     assert.ok(confirmUrl);
-    const confirmRes = await worker.fetch(new Request(confirmUrl), env);
+    const confirmPageRes = await worker.fetch(new Request(confirmUrl), env);
+    assert.equal(confirmPageRes.status, 200);
+    assert.equal(contactCalls.length, 0);
+    const confirmToken = extractFormToken(await confirmPageRes.text());
+    assert.ok(confirmToken);
+
+    // 3b. The actual confirm click adds them to the segment.
+    const confirmRes = await postToken('/confirm', confirmToken, env);
     assert.equal(confirmRes.status, 200);
     assert.equal(contactCalls.length, 1);
     assert.equal(contactCalls[0].body.email, 'grace@example.test');
@@ -146,6 +181,60 @@ test('full flow: request -> owner approves -> requester confirms -> added to seg
     assert.equal(declineRes.status, 200);
     assert.equal(contactCalls.length, 1);
   });
+});
+
+test('repeated GETs on the approve/confirm links (simulating an email scanner) never trigger the side effect', async () => {
+  let ownerEmailHtml;
+  const sendCalls = [];
+  const contactCalls = [];
+
+  await withMockedFetch(
+    (url, options) => {
+      if (url.endsWith('/emails')) {
+        const body = JSON.parse(options.body);
+        sendCalls.push(body);
+        if (body.to === env.OWNER_EMAIL) ownerEmailHtml = body.html;
+        return new Response('{"id":"email-x"}', { status: 200 });
+      }
+      if (url.endsWith('/contacts')) {
+        contactCalls.push(JSON.parse(options.body));
+        return new Response('{"id":"contact-1"}', { status: 200 });
+      }
+      throw new Error('Unexpected fetch: ' + url);
+    },
+    async () => {
+      await worker.fetch(
+        new Request('https://nlrb-signup.logjam.workers.dev/request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: 'Scanner Target', email: 'target@example.test' }),
+        }),
+        env
+      );
+      const approveUrl = extractLink(ownerEmailHtml, '/approve');
+
+      // A scanner (or a human re-opening the email) GETs the same link
+      // repeatedly - none of these may send the confirm email.
+      for (let i = 0; i < 5; i++) {
+        await worker.fetch(new Request(approveUrl), env);
+      }
+      assert.equal(sendCalls.length, 1); // only the original owner-notification email
+
+      // One real click (POST) sends exactly one confirm email, even if
+      // the resulting confirm link is then also scanned repeatedly.
+      const approvePageRes = await worker.fetch(new Request(approveUrl), env);
+      const approveToken = extractFormToken(await approvePageRes.text());
+      await postToken('/approve', approveToken, env);
+      assert.equal(sendCalls.length, 2);
+
+      const confirmUrl = extractLink(sendCalls[1].html, '/confirm');
+      for (let i = 0; i < 5; i++) {
+        await worker.fetch(new Request(confirmUrl), env);
+      }
+      assert.equal(contactCalls.length, 0);
+      assert.equal(sendCalls.length, 2); // scanning /confirm never sends anything either
+    }
+  );
 });
 
 test('confirm falls back to add-existing-contact-to-segment when contact creation fails', async () => {
@@ -180,11 +269,13 @@ test('confirm falls back to add-existing-contact-to-segment when contact creatio
       const ownerHtml = JSON.parse(calls[0].options.body).html;
       const approveUrl = extractLink(ownerHtml, '/approve');
 
-      await worker.fetch(new Request(approveUrl), env);
+      const approvePageRes = await worker.fetch(new Request(approveUrl), env);
+      await postToken('/approve', extractFormToken(await approvePageRes.text()), env);
       const confirmHtml = JSON.parse(calls[1].options.body).html;
       confirmUrl = extractLink(confirmHtml, '/confirm');
 
-      const confirmRes = await worker.fetch(new Request(confirmUrl), env);
+      const confirmPageRes = await worker.fetch(new Request(confirmUrl), env);
+      const confirmRes = await postToken('/confirm', extractFormToken(await confirmPageRes.text()), env);
       assert.equal(confirmRes.status, 200);
       assert.deepEqual(contactCalls, ['create', 'add-to-segment']);
     }
@@ -230,11 +321,15 @@ test('a token with a tampered payload (e.g. swapped email) fails verification ev
       const tamperedToken = `${tamperedB64}.${sig}`;
 
       const callsBefore = calls.length;
-      const res = await worker.fetch(
+      // Check both the GET (page render) and POST (actual action) paths -
+      // tampering must be caught at both.
+      const getRes = await worker.fetch(
         new Request(`https://nlrb-signup.logjam.workers.dev/approve?token=${encodeURIComponent(tamperedToken)}`),
         env
       );
-      assert.equal(res.status, 400);
+      assert.equal(getRes.status, 400);
+      const postRes = await postToken('/approve', tamperedToken, env);
+      assert.equal(postRes.status, 400);
       // Rejected before ever sending the requester a (now-wrong) confirm email.
       assert.equal(calls.length, callsBefore);
     }
