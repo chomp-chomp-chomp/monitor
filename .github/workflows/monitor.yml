@@ -45,6 +45,10 @@ jobs:
           RESEND_BROADCAST_API_KEY: ${{ secrets.RESEND_BROADCAST_API_KEY }}
           RESEND_BROADCAST_SEGMENT_ID: ${{ vars.RESEND_BROADCAST_SEGMENT_ID }}
           RESEND_BROADCAST_FROM: ${{ secrets.RESEND_BROADCAST_FROM }}
+          # FCC ECFS source. Falls back to the shared, rate-limited
+          # api.data.gov DEMO_KEY if unset - fine briefly, not for real use.
+          FCC_ECFS_API_KEY: ${{ secrets.FCC_ECFS_API_KEY }}
+          FCC_ECFS_BUREAU: ${{ vars.FCC_ECFS_BUREAU || 'Enforcement Bureau' }}
         run: npm start
 
       - name: Commit and push updated data/dashboard

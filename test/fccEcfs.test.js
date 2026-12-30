@@ -163,6 +163,95 @@ test('stops after fewer than a full page (reached the end of results)', async ()
   );
 });
 
+test('FCC_ECFS_BUREAU keeps only matching filings (by name or code), unset by default', async () => {
+  process.env.FCC_ECFS_BUREAU = 'Enforcement Bureau';
+  try {
+    await withMockedFetch(
+      () =>
+        jsonPage([
+          sampleFiling({ id_submission: 'eb-by-name', bureaus: [{ code: 'EB', name: 'Enforcement Bureau' }] }),
+          sampleFiling({ id_submission: 'wcb', bureaus: [{ code: 'WCB', name: 'Wireline Competition Bureau' }] }),
+          sampleFiling({ id_submission: 'no-bureau', bureaus: [] }),
+          sampleFiling({
+            id_submission: 'eb-secondary',
+            bureaus: [
+              { code: 'WCB', name: 'Wireline Competition Bureau' },
+              { code: 'EB', name: 'Enforcement Bureau' },
+            ],
+          }),
+        ]),
+      async () => {
+        const { fetchFilings } = await import('../src/sources/fcc-ecfs.js?t=' + Date.now());
+        const rows = await fetchFilings({ seenCaseNumbers: new Set() });
+        assert.deepEqual(
+          rows.map((r) => r.caseNumber).sort(),
+          ['eb-by-name', 'eb-secondary']
+        );
+      }
+    );
+  } finally {
+    delete process.env.FCC_ECFS_BUREAU;
+  }
+
+  // Unset: nothing is filtered out.
+  await withMockedFetch(
+    () =>
+      jsonPage([
+        sampleFiling({ id_submission: 'eb', bureaus: [{ code: 'EB', name: 'Enforcement Bureau' }] }),
+        sampleFiling({ id_submission: 'wcb', bureaus: [{ code: 'WCB', name: 'Wireline Competition Bureau' }] }),
+      ]),
+    async () => {
+      const { fetchFilings } = await import('../src/sources/fcc-ecfs.js?t=' + Date.now());
+      const rows = await fetchFilings({ seenCaseNumbers: new Set() });
+      assert.equal(rows.length, 2);
+    }
+  );
+});
+
+test('bureau-filtered pagination: a page with zero matches does not look like "caught up" and keeps scanning', async () => {
+  // Page 0: no EB matches at all - can't tell from this alone whether
+  // we're caught up, so it must fall through to the next page rather
+  // than stopping (there is no working server-side filter, so "zero
+  // matches on this page" says nothing about pages further back).
+  const pages = [
+    Array.from({ length: 50 }, (_, i) =>
+      sampleFiling({ id_submission: `noise-${i}`, bureaus: [{ code: 'WCB', name: 'Wireline Competition Bureau' }] })
+    ),
+    [
+      sampleFiling({ id_submission: 'eb-new', bureaus: [{ code: 'EB', name: 'Enforcement Bureau' }] }),
+      ...Array.from({ length: 49 }, (_, i) =>
+        sampleFiling({ id_submission: `noise2-${i}`, bureaus: [{ code: 'WCB', name: 'Wireline Competition Bureau' }] })
+      ),
+    ],
+  ];
+  process.env.FCC_ECFS_BUREAU = 'Enforcement Bureau';
+  let callCount = 0;
+  try {
+    await withMockedFetch(
+      () => {
+        const page = pages[callCount];
+        callCount += 1;
+        return jsonPage(page ?? []);
+      },
+      async () => {
+        const { fetchFilings } = await import('../src/sources/fcc-ecfs.js?t=' + Date.now());
+        const rows = await fetchFilings({ seenCaseNumbers: new Set(['eb-new']) });
+        assert.deepEqual(rows.map((r) => r.caseNumber), ['eb-new']);
+        // page 0 has zero matches, so it can't tell us anything about being
+        // "caught up" - it must fall through and fetch page 1. There, the
+        // one match ('eb-new') is already seen, so it correctly stops
+        // without needing a third fetch. If the zero-match guard were
+        // missing, page 0 would have looked like "nothing new" and the
+        // loop would have stopped after just one fetch, silently missing
+        // the real match on page 1.
+        assert.equal(callCount, 2);
+      }
+    );
+  } finally {
+    delete process.env.FCC_ECFS_BUREAU;
+  }
+});
+
 test('surfaces an API error response as a thrown error rather than silently returning nothing', async () => {
   await withMockedFetch(
     () => new Response(JSON.stringify({ error: { code: 'API_KEY_UNAUTHORIZED', message: 'bad key' } }), { status: 200 }),

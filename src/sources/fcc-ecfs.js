@@ -9,6 +9,16 @@
 // pattern below is corroborated by several independent third-party tools
 // built on this same API, not an FCC-published spec - worth re-confirming
 // if it ever 404s in practice.
+//
+// Bureau is NOT a working server-side filter on this API - confirmed by
+// testing every plausible parameter name (bureau, bureau_id, bureau_code,
+// bureaus, bureaus.name, bureaus.code, bureau_name, bureaus_name,
+// bureaus_description, proceedings_bureau): every one of them was silently
+// ignored, returning the identical unfiltered result set regardless of
+// value. (proceedings_name, by contrast, does work - confirmed scoping to
+// a single docket - and is exposed here as FCC_ECFS_PROCEEDINGS.) Each
+// filing's own `bureaus` field IS reliably populated, so bureau scoping is
+// done client-side: fetch broadly, keep only matching rows.
 
 export const id = 'fcc-ecfs';
 export const label = 'FCC ECFS';
@@ -18,7 +28,13 @@ const API_BASE = 'https://publicapi.fcc.gov/ecfs/filings';
 const USER_AGENT =
   'FilingsMonitorBot/1.0 (+https://github.com/chomp-chomp-chomp/monitor; low-frequency automated public-data check)';
 const PAGE_SIZE = 50;
-const MAX_PAGES = 10;
+// Bureau-filtering (the default production config) discards most fetched
+// filings client-side - Enforcement Bureau is roughly 0.2% of all ECFS
+// filings historically - so most pages in a run may contain zero matches.
+// A higher cap here just means more scanning, not more matches kept; it's
+// still only ~1 API call per page, trivially within rate limits even on
+// the shared DEMO_KEY (40/hour) at a 4-hourly cadence.
+const MAX_PAGES = 30;
 
 function apiKey() {
   // The shared api.data.gov DEMO_KEY works out of the box (40 calls/hour,
@@ -42,6 +58,12 @@ function formatDate(iso) {
 
 function filingUrl(idSubmission) {
   return `https://www.fcc.gov/ecfs/search/search-filings/filing/${encodeURIComponent(idSubmission)}`;
+}
+
+function matchesBureau(filing, bureauFilter) {
+  if (!bureauFilter) return true;
+  const bureaus = filing.bureaus ?? [];
+  return bureaus.some((b) => b.name === bureauFilter || b.code === bureauFilter);
 }
 
 function mapFiling(filing) {
@@ -95,17 +117,29 @@ async function fetchPage(offset, proceedingsFilter) {
 
 /**
  * Fetches recent ECFS filings, newest first, paginating only as far as
- * needed to cover everything not already in seenCaseNumbers. Same
- * stop-when-caught-up contract as the NLRB source.
+ * needed to cover everything not already in seenCaseNumbers.
  *
- * Unfiltered, this covers every FCC docket, not just enforcement matters -
- * set FCC_ECFS_PROCEEDINGS (a single docket number, e.g. "26-248") to scope
- * to one proceeding instead.
+ * Unfiltered, this covers every FCC docket, not just enforcement matters.
+ * Two independent, optional scopes:
+ *   - FCC_ECFS_PROCEEDINGS: a single docket number (e.g. "26-248"),
+ *     applied server-side (a confirmed-working filter).
+ *   - FCC_ECFS_BUREAU: a bureau name (e.g. "Enforcement Bureau") or code
+ *     (e.g. "EB"), applied client-side (no working server-side filter
+ *     exists for this - see the file-level comment).
+ *
+ * Because bureau filtering happens after fetching, "caught up to
+ * seenCaseNumbers" is evaluated against the filtered (kept) rows, not the
+ * raw page - otherwise a page full of non-matching filings (the common
+ * case when bureau-scoped) would look like "still finding new stuff"
+ * forever and never stop. A page with zero matching rows can't answer
+ * that question either way, so it falls through to the raw end-of-results
+ * check instead.
  *
  * @param {{ seenCaseNumbers: Set<string> }} ctx
  */
 export async function fetchFilings({ seenCaseNumbers }) {
   const proceedingsFilter = (process.env.FCC_ECFS_PROCEEDINGS || '').trim();
+  const bureauFilter = (process.env.FCC_ECFS_BUREAU || '').trim();
   const allRows = [];
 
   for (let page = 0; page < MAX_PAGES; page++) {
@@ -113,11 +147,14 @@ export async function fetchFilings({ seenCaseNumbers }) {
     const filings = await fetchPage(offset, proceedingsFilter);
     if (filings.length === 0) break;
 
-    const rows = filings.map(mapFiling).filter((r) => r.caseNumber);
+    const matching = filings.filter((f) => matchesBureau(f, bureauFilter));
+    const rows = matching.map(mapFiling).filter((r) => r.caseNumber);
     allRows.push(...rows);
 
-    const hasNewOnThisPage = rows.some((r) => !seenCaseNumbers.has(r.caseNumber));
-    if (!hasNewOnThisPage) break; // caught up to previously-seen filings
+    if (rows.length > 0) {
+      const hasNewOnThisPage = rows.some((r) => !seenCaseNumbers.has(r.caseNumber));
+      if (!hasNewOnThisPage) break; // caught up to previously-seen matching filings
+    }
     if (filings.length < PAGE_SIZE) break; // last page of results
   }
 
