@@ -986,5 +986,18 @@
     "region": "Region 14, Saint Louis, Missouri",
     "url": "https://www.nlrb.gov/case/14-CA-402292",
     "archivedAt": "2026-12-30T20:02:37.588Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Henry Ford Genesys Hospital (d/b/a Genesys Regional Medical Center and Henry Ford Health Genesys Hospital) and Henry Ford Health System",
+    "caseNumber": "07-CA-402310",
+    "dateFiled": "12/30/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Grand Blanc, MI",
+    "region": "Region 07, Detroit, Michigan",
+    "url": "https://www.nlrb.gov/case/07-CA-402310",
+    "archivedAt": "2026-12-30T20:41:11.614Z"
   }
 ]
