@@ -85,10 +85,6 @@ test('real monitor entry point deduplicates bootstrap and new filings before sen
         if (target.hostname === 'www.nlrb.gov') {
           return new Response(pages[Number(target.searchParams.get('page'))] ?? '');
         }
-        if (target.hostname === 'publicapi.fcc.gov') {
-          // FCC source is registered alongside NLRB but not under test here.
-          return Response.json({ filing: [] });
-        }
         if (target.hostname === 'api.resend.com') {
           await writeFile('email.json', options.body);
           return Response.json({ id: 'fake' });

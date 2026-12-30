@@ -89,22 +89,6 @@ async function runSource(source) {
   return { source, ok: true, newRecords, checkedAt: runAt.toISOString() };
 }
 
-// Subscribers opted into a specific Resend segment (currently "NLRB Filing
-// Alerts") - broadcasting a different source's filings to that same
-// segment would send people content they never agreed to receive. Default
-// deliberately preserves exactly today's real behavior (NLRB only) even
-// though this file's own `sources` list has grown since the segment was
-// created; adding a source here never silently widens who gets broadcast
-// to it on its own.
-const DEFAULT_BROADCAST_SOURCES = ['nlrb'];
-
-function broadcastSourceIds(env) {
-  if (!env.BROADCAST_SOURCES) return DEFAULT_BROADCAST_SOURCES;
-  return env.BROADCAST_SOURCES.split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
 /**
  * Subscriber broadcast — entirely separate from the personal email above:
  * gated behind BROADCAST_ENABLED (opt-in, off by default), never affects
@@ -113,11 +97,9 @@ function broadcastSourceIds(env) {
  */
 async function runBroadcast(results, env) {
   if (env.BROADCAST_ENABLED !== 'true') return;
-  const allowedSources = broadcastSourceIds(env);
 
   for (const r of results) {
     if (!r.ok) continue; // nothing new to broadcast for a source that failed to fetch
-    if (!allowedSources.includes(r.source.id)) continue; // not opted into broadcasting
 
     const pending = await loadPending(r.source.id);
     const combined = uniqueCases([...pending, ...r.newRecords]);

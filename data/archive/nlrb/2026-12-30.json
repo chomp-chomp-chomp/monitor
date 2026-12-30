@@ -158,6 +158,84 @@
   {
     "source": "nlrb",
     "sourceLabel": "NLRB",
+    "caseName": "Veolia Water Long Island, Inc.",
+    "caseNumber": "29-CA-402268",
+    "dateFiled": "12/30/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Wantagh, NY",
+    "region": "Region 29, Brooklyn, New York",
+    "url": "https://www.nlrb.gov/case/29-CA-402268",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "United States Postal Service",
+    "caseNumber": "05-CA-402267",
+    "dateFiled": "12/30/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Richmond, VA",
+    "region": "Region 05, Baltimore, Maryland",
+    "url": "https://www.nlrb.gov/case/05-CA-402267",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "EquipmentShare.com Inc.",
+    "caseNumber": "14-RC-402276",
+    "dateFiled": "12/30/2026",
+    "caseType": "RC",
+    "status": "Open",
+    "location": "Tulsa, OK",
+    "region": "Region 14, Saint Louis, Missouri",
+    "url": "https://www.nlrb.gov/case/14-RC-402276",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Ofsted Energy",
+    "caseNumber": "01-CA-402274",
+    "dateFiled": "12/30/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "New London, CT",
+    "region": "Region 01, Boston, Massachusetts",
+    "url": "https://www.nlrb.gov/case/01-CA-402274",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "RATP Dev",
+    "caseNumber": "10-CA-402281",
+    "dateFiled": "12/30/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Greensboro, NC",
+    "region": "Region 10, Atlanta, Georgia",
+    "url": "https://www.nlrb.gov/case/10-CA-402281",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Subway",
+    "caseNumber": "07-CA-402280",
+    "dateFiled": "12/30/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Lansing, MI",
+    "region": "Region 07, Detroit, Michigan",
+    "url": "https://www.nlrb.gov/case/07-CA-402280",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
     "caseName": "STA of Oregon, Inc./Student Transportation of America",
     "caseNumber": "19-CA-402255",
     "dateFiled": "12/29/2026",
@@ -166,7 +244,7 @@
     "location": "Lake Oswego, OR",
     "region": "Region 19, Seattle, Washington",
     "url": "https://www.nlrb.gov/case/19-CA-402255",
-    "archivedAt": "2026-12-30T16:02:37.682Z"
+    "archivedAt": "2026-12-30T17:47:54.939Z"
   },
   {
     "source": "nlrb",
@@ -179,7 +257,7 @@
     "location": "Berkeley, CA",
     "region": "Region 32, Oakland, California",
     "url": "https://www.nlrb.gov/case/32-CB-402256",
-    "archivedAt": "2026-12-30T16:02:37.682Z"
+    "archivedAt": "2026-12-30T17:47:54.939Z"
   },
   {
     "source": "nlrb",
@@ -192,7 +270,7 @@
     "location": "Los Angeles, CA",
     "region": "Region 21, Los Angeles, California",
     "url": "https://www.nlrb.gov/case/21-CA-402257",
-    "archivedAt": "2026-12-30T16:02:37.682Z"
+    "archivedAt": "2026-12-30T17:47:54.939Z"
   },
   {
     "source": "nlrb",
@@ -205,7 +283,7 @@
     "location": "Traverse City, MI",
     "region": "Region 07, Detroit, Michigan",
     "url": "https://www.nlrb.gov/case/07-RC-402260",
-    "archivedAt": "2026-12-30T16:02:37.682Z"
+    "archivedAt": "2026-12-30T17:47:54.939Z"
   },
   {
     "source": "nlrb",
@@ -218,33 +296,7 @@
     "location": "Upper Marlboro, MD",
     "region": "Region 05, Baltimore, Maryland",
     "url": "https://www.nlrb.gov/case/05-CA-402261",
-    "archivedAt": "2026-12-30T16:02:37.682Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Teamsters Local 705 (Integra Healthcare Equipment LLC)",
-    "caseNumber": "13-CG-402264",
-    "dateFiled": "12/29/2026",
-    "caseType": "CG",
-    "status": "Open",
-    "location": "Elmhurst, IL",
-    "region": "Region 13, Chicago, Illinois",
-    "url": "https://www.nlrb.gov/case/13-CG-402264",
-    "archivedAt": "2026-12-30T16:02:37.682Z"
-  },
-  {
-    "source": "nlrb",
-    "sourceLabel": "NLRB",
-    "caseName": "Atalco",
-    "caseNumber": "15-CA-402263",
-    "dateFiled": "12/29/2026",
-    "caseType": "CA",
-    "status": "Open",
-    "location": "Gramercy, LA",
-    "region": "Region 15, New Orleans, Louisiana",
-    "url": "https://www.nlrb.gov/case/15-CA-402263",
-    "archivedAt": "2026-12-30T16:02:37.682Z"
+    "archivedAt": "2026-12-30T17:47:54.939Z"
   },
   {
     "source": "nlrb",
@@ -257,7 +309,98 @@
     "location": "Upper Marlboro, MD",
     "region": "Region 05, Baltimore, Maryland",
     "url": "https://www.nlrb.gov/case/05-CB-402266",
-    "archivedAt": "2026-12-30T16:02:37.682Z"
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Teamsters Local 705 (Integra Healthcare Equipment LLC)",
+    "caseNumber": "13-CG-402264",
+    "dateFiled": "12/29/2026",
+    "caseType": "CG",
+    "status": "Open",
+    "location": "Elmhurst, IL",
+    "region": "Region 13, Chicago, Illinois",
+    "url": "https://www.nlrb.gov/case/13-CG-402264",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "United States Postal Service",
+    "caseNumber": "12-CA-402272",
+    "dateFiled": "12/29/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Fort Lauderdale, FL",
+    "region": "Region 12, Tampa, Florida",
+    "url": "https://www.nlrb.gov/case/12-CA-402272",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Sally Beauty Supply LLC",
+    "caseNumber": "27-CA-402269",
+    "dateFiled": "12/29/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Greenwood Village, CO",
+    "region": "Region 27, Denver, Colorado",
+    "url": "https://www.nlrb.gov/case/27-CA-402269",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Frito Lay",
+    "caseNumber": "31-RD-402275",
+    "dateFiled": "12/29/2026",
+    "caseType": "RD",
+    "status": "Open",
+    "location": "Ventura, CA",
+    "region": "Region 31, Los Angeles, California",
+    "url": "https://www.nlrb.gov/case/31-RD-402275",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Society of Professional Engineering Employees in Aerospace (SPEEA), IFPTE Local 2001 (The Boeing Company)",
+    "caseNumber": "19-CB-402277",
+    "dateFiled": "12/29/2026",
+    "caseType": "CB",
+    "status": "Open",
+    "location": "Auburn, WA",
+    "region": "Region 19, Seattle, Washington",
+    "url": "https://www.nlrb.gov/case/19-CB-402277",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "NextGen Protection, Inc.",
+    "caseNumber": "28-RC-402282",
+    "dateFiled": "12/29/2026",
+    "caseType": "RC",
+    "status": "Open",
+    "location": "Las Vegas, NV",
+    "region": "Region 28, Phoenix, Arizona",
+    "url": "https://www.nlrb.gov/case/28-RC-402282",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
+  },
+  {
+    "source": "nlrb",
+    "sourceLabel": "NLRB",
+    "caseName": "Atalco",
+    "caseNumber": "15-CA-402263",
+    "dateFiled": "12/29/2026",
+    "caseType": "CA",
+    "status": "Open",
+    "location": "Gramercy, LA",
+    "region": "Region 15, New Orleans, Louisiana",
+    "url": "https://www.nlrb.gov/case/15-CA-402263",
+    "archivedAt": "2026-12-30T17:47:54.939Z"
   },
   {
     "source": "nlrb",
