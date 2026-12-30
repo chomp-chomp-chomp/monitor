@@ -49,6 +49,14 @@ jobs:
           # api.data.gov DEMO_KEY if unset - fine briefly, not for real use.
           FCC_ECFS_API_KEY: ${{ secrets.FCC_ECFS_API_KEY }}
           FCC_ECFS_BUREAU: ${{ vars.FCC_ECFS_BUREAU || 'Enforcement Bureau' }}
+          # Most ECFS filings carry no bureau tag at all, so this catches
+          # adjudicatory content (complaints, petitions, orders) regardless -
+          # kept if it matches EITHER this or FCC_ECFS_BUREAU, not both.
+          # Note: setting the FCC_ECFS_TYPES repo variable to empty still
+          # falls back to this literal default (the || below can't tell
+          # "unconfigured" from "set to empty"); to fully disable type-based
+          # scoping, remove this line from the workflow instead.
+          FCC_ECFS_TYPES: ${{ vars.FCC_ECFS_TYPES || 'COMPLAINT,PETITION,PETITION FOR RULEMAKING,OPPOSITION,WAIVER,ORDER,REPORT AND ORDER' }}
         run: npm start
 
       - name: Commit and push updated data/dashboard

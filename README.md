@@ -151,17 +151,35 @@ pick it up automatically.
 
 `src/sources/fcc-ecfs.js` tracks the FCC's Electronic Comment Filing
 System — not just rulemaking comments, but real adjudicatory/enforcement
-filings between private parties too. Scoped to `Enforcement Bureau` by
-default via `FCC_ECFS_BUREAU` (a bureau name or code) — unlike NLRB's case
-numbers, ECFS has no server-side bureau filter (confirmed by testing every
-plausible parameter name), so this is applied client-side after fetching,
-which is why `MAX_PAGES` in that file is higher than NLRB's: most fetched
-pages get discarded, not kept. `FCC_ECFS_PROCEEDINGS` optionally scopes to
-one specific docket instead (a real, working server-side filter). Set
-`FCC_ECFS_API_KEY` (free, instant signup at
-[api.data.gov/signup](https://api.data.gov/signup/)) before relying on this
-for real — it defaults to the shared `DEMO_KEY`, rate-limited to 40
-calls/hour across every other DEMO_KEY user, not this project alone.
+filings between private parties too. Scoped two independent ways, each
+applied client-side (ECFS has no working server-side filter for either —
+confirmed by testing every plausible parameter name for both):
+
+- `FCC_ECFS_BUREAU` (default `Enforcement Bureau`, a bureau name or code)
+- `FCC_ECFS_TYPES` (default `COMPLAINT,PETITION,PETITION FOR RULEMAKING,OPPOSITION,WAIVER,ORDER,REPORT AND ORDER`)
+  — matters, since a live sample found **most ECFS filings carry no bureau
+  tag at all** (193 of 200 in one check), so bureau scoping alone misses a
+  lot of genuinely adjudicatory content. "PETITION" is deliberately generic
+  rather than a specific "Petition to Deny" string — no such distinct
+  value was confirmed to exist; petitions to deny are filed under the
+  plain "PETITION" type and are caught by it.
+
+A filing is kept if it matches **either** scope — this broadens coverage,
+it doesn't narrow it further. `FCC_ECFS_PROCEEDINGS` optionally scopes to
+one specific docket instead (a real, working server-side filter, usable
+alongside or instead of the above). Set `FCC_ECFS_API_KEY` (free, instant
+signup at [api.data.gov/signup](https://api.data.gov/signup/)) before
+relying on this for real — it defaults to the shared `DEMO_KEY`,
+rate-limited to 40 calls/hour across every other DEMO_KEY user, not this
+project alone. `MAX_PAGES` in that file is higher than NLRB's for the same
+reason bureau/type scoping needs it: most fetched pages get discarded, not
+kept.
+
+An FCC-wide "Daily Digest" of all Commission releases exists but has no
+API at all (email/HTML only, archived at `fcc.gov/edocs/daily-digest/...`)
+— tracking it would mean HTML-scraping a domain that already blocks this
+project's requests outright, the same fragility that broke the NLRB source
+once already. Not pursued for that reason.
 
 Registering a new source here does **not** automatically add it to the
 subscriber broadcast (see below) — that needs its own explicit opt-in via
