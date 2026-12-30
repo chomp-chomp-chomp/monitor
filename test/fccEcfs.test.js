@@ -165,6 +165,9 @@ test('stops after fewer than a full page (reached the end of results)', async ()
 
 test('FCC_ECFS_BUREAU keeps only matching filings (by name or code), unset by default', async () => {
   process.env.FCC_ECFS_BUREAU = 'Enforcement Bureau';
+  // Isolate bureau matching from the new default adjudicatory-type scoping
+  // (sampleFiling's default type is "ORDER", one of those defaults).
+  process.env.FCC_ECFS_TYPES = '';
   try {
     await withMockedFetch(
       () =>
@@ -191,21 +194,32 @@ test('FCC_ECFS_BUREAU keeps only matching filings (by name or code), unset by de
     );
   } finally {
     delete process.env.FCC_ECFS_BUREAU;
+    delete process.env.FCC_ECFS_TYPES;
   }
 
-  // Unset: nothing is filtered out.
-  await withMockedFetch(
-    () =>
-      jsonPage([
-        sampleFiling({ id_submission: 'eb', bureaus: [{ code: 'EB', name: 'Enforcement Bureau' }] }),
-        sampleFiling({ id_submission: 'wcb', bureaus: [{ code: 'WCB', name: 'Wireline Competition Bureau' }] }),
-      ]),
-    async () => {
-      const { fetchFilings } = await import('../src/sources/fcc-ecfs.js?t=' + Date.now());
-      const rows = await fetchFilings({ seenCaseNumbers: new Set() });
-      assert.equal(rows.length, 2);
-    }
-  );
+  // Both scopes explicitly disabled: nothing is filtered out. (Leaving
+  // FCC_ECFS_TYPES merely unset would NOT give "match everything" here -
+  // it falls back to DEFAULT_ADJUDICATORY_TYPES, a deliberate safety
+  // property so a deployment that forgets to set FCC_ECFS_BUREAU doesn't
+  // silently become a fully unscoped firehose. That default is covered by
+  // the dedicated FCC_ECFS_TYPES test below instead.)
+  process.env.FCC_ECFS_TYPES = '';
+  try {
+    await withMockedFetch(
+      () =>
+        jsonPage([
+          sampleFiling({ id_submission: 'eb', bureaus: [{ code: 'EB', name: 'Enforcement Bureau' }], submissiontype: { short: 'COMMENT', type: 'CO', description: 'COMMENT' } }),
+          sampleFiling({ id_submission: 'wcb', bureaus: [{ code: 'WCB', name: 'Wireline Competition Bureau' }], submissiontype: { short: 'COMMENT', type: 'CO', description: 'COMMENT' } }),
+        ]),
+      async () => {
+        const { fetchFilings } = await import('../src/sources/fcc-ecfs.js?t=' + Date.now());
+        const rows = await fetchFilings({ seenCaseNumbers: new Set() });
+        assert.equal(rows.length, 2);
+      }
+    );
+  } finally {
+    delete process.env.FCC_ECFS_TYPES;
+  }
 });
 
 test('bureau-filtered pagination: a page with zero matches does not look like "caught up" and keeps scanning', async () => {
@@ -225,6 +239,7 @@ test('bureau-filtered pagination: a page with zero matches does not look like "c
     ],
   ];
   process.env.FCC_ECFS_BUREAU = 'Enforcement Bureau';
+  process.env.FCC_ECFS_TYPES = ''; // isolate bureau matching; see note above
   let callCount = 0;
   try {
     await withMockedFetch(
@@ -245,6 +260,73 @@ test('bureau-filtered pagination: a page with zero matches does not look like "c
         // loop would have stopped after just one fetch, silently missing
         // the real match on page 1.
         assert.equal(callCount, 2);
+      }
+    );
+  } finally {
+    delete process.env.FCC_ECFS_BUREAU;
+    delete process.env.FCC_ECFS_TYPES;
+  }
+});
+
+test('FCC_ECFS_TYPES defaults to the adjudicatory type list, matches by description/short/type, and can be disabled', async () => {
+  // Default (unset): catches adjudicatory types regardless of bureau -
+  // most ECFS filings have no bureau tag at all, which is exactly why this
+  // exists alongside FCC_ECFS_BUREAU rather than instead of it.
+  await withMockedFetch(
+    () =>
+      jsonPage([
+        sampleFiling({ id_submission: 'complaint', bureaus: [], submissiontype: { short: 'COMPLAINT', type: 'CP', description: 'COMPLAINT' } }),
+        sampleFiling({ id_submission: 'petition', bureaus: [], submissiontype: { short: 'PETITION', type: 'PT', description: 'PETITION' } }),
+        sampleFiling({ id_submission: 'comment', bureaus: [], submissiontype: { short: 'COMMENT', type: 'CO', description: 'COMMENT' } }),
+      ]),
+    async () => {
+      const { fetchFilings } = await import('../src/sources/fcc-ecfs.js?t=' + Date.now());
+      const rows = await fetchFilings({ seenCaseNumbers: new Set() });
+      assert.deepEqual(
+        rows.map((r) => r.caseNumber).sort(),
+        ['complaint', 'petition']
+      );
+    }
+  );
+
+  // Custom list via the env var, matched exactly (case-sensitive).
+  process.env.FCC_ECFS_TYPES = 'LETTER, REPORT';
+  try {
+    await withMockedFetch(
+      () =>
+        jsonPage([
+          sampleFiling({ id_submission: 'letter', bureaus: [], submissiontype: { short: 'LETTER', type: 'LT', description: 'LETTER' } }),
+          sampleFiling({ id_submission: 'complaint', bureaus: [], submissiontype: { short: 'COMPLAINT', type: 'CP', description: 'COMPLAINT' } }),
+        ]),
+      async () => {
+        const { fetchFilings } = await import('../src/sources/fcc-ecfs.js?t=' + Date.now());
+        const rows = await fetchFilings({ seenCaseNumbers: new Set() });
+        // custom list replaces the default outright - COMPLAINT is in the
+        // default list but not in this custom one, so it's excluded.
+        assert.deepEqual(rows.map((r) => r.caseNumber), ['letter']);
+      }
+    );
+  } finally {
+    delete process.env.FCC_ECFS_TYPES;
+  }
+
+  // An OR with bureau: a filing can match via type alone, with no bureau.
+  process.env.FCC_ECFS_BUREAU = 'Enforcement Bureau';
+  try {
+    await withMockedFetch(
+      () =>
+        jsonPage([
+          sampleFiling({ id_submission: 'type-only-match', bureaus: [], submissiontype: { short: 'COMPLAINT', type: 'CP', description: 'COMPLAINT' } }),
+          sampleFiling({ id_submission: 'bureau-only-match', bureaus: [{ code: 'EB', name: 'Enforcement Bureau' }], submissiontype: { short: 'COMMENT', type: 'CO', description: 'COMMENT' } }),
+          sampleFiling({ id_submission: 'neither', bureaus: [], submissiontype: { short: 'COMMENT', type: 'CO', description: 'COMMENT' } }),
+        ]),
+      async () => {
+        const { fetchFilings } = await import('../src/sources/fcc-ecfs.js?t=' + Date.now());
+        const rows = await fetchFilings({ seenCaseNumbers: new Set() });
+        assert.deepEqual(
+          rows.map((r) => r.caseNumber).sort(),
+          ['bureau-only-match', 'type-only-match']
+        );
       }
     );
   } finally {

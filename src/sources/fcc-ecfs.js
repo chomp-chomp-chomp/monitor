@@ -60,10 +60,37 @@ function filingUrl(idSubmission) {
   return `https://www.fcc.gov/ecfs/search/search-filings/filing/${encodeURIComponent(idSubmission)}`;
 }
 
-function matchesBureau(filing, bureauFilter) {
-  if (!bureauFilter) return true;
-  const bureaus = filing.bureaus ?? [];
-  return bureaus.some((b) => b.name === bureauFilter || b.code === bureauFilter);
+// Confirmed real, exact submissiontype.description values (pulled from
+// live samples) covering adjudicatory/legal-adversarial content that,
+// unlike bureau, doesn't depend on the bureau tag being populated at all
+// (most filings' `bureaus` array is empty - see FCC_ECFS_TYPES below).
+// "PETITION" is deliberately generic rather than an exact "PETITION TO
+// DENY" string - no such distinct value was confirmed to exist, and
+// petitions to deny are filed under the plain "PETITION" type.
+const DEFAULT_ADJUDICATORY_TYPES = [
+  'COMPLAINT',
+  'PETITION',
+  'PETITION FOR RULEMAKING',
+  'OPPOSITION',
+  'WAIVER',
+  'ORDER',
+  'REPORT AND ORDER',
+];
+
+// Kept if it matches EITHER configured scope (broadening, not narrowing):
+// a specific bureau (FCC_ECFS_BUREAU), or one of the adjudicatory filing
+// types (FCC_ECFS_TYPES). If neither is configured, everything matches.
+function matchesScope(filing, bureauFilter, typeFilters) {
+  if (!bureauFilter && typeFilters.length === 0) return true;
+  if (bureauFilter) {
+    const bureaus = filing.bureaus ?? [];
+    if (bureaus.some((b) => b.name === bureauFilter || b.code === bureauFilter)) return true;
+  }
+  if (typeFilters.length > 0) {
+    const st = filing.submissiontype ?? {};
+    if (typeFilters.some((t) => t === st.description || t === st.short || t === st.type)) return true;
+  }
+  return false;
 }
 
 function mapFiling(filing) {
@@ -126,20 +153,33 @@ async function fetchPage(offset, proceedingsFilter) {
  *   - FCC_ECFS_BUREAU: a bureau name (e.g. "Enforcement Bureau") or code
  *     (e.g. "EB"), applied client-side (no working server-side filter
  *     exists for this - see the file-level comment).
+ *   - FCC_ECFS_TYPES: comma-separated submissiontype values (e.g.
+ *     "COMPLAINT,PETITION"), also client-side. Defaults to
+ *     DEFAULT_ADJUDICATORY_TYPES when unset; set to an empty string to
+ *     disable type-based scoping entirely. Most filings' `bureaus` array
+ *     is empty (confirmed live: 193 of 200 most-recent filings had no
+ *     bureau at all), so this catches adjudicatory content that bureau
+ *     scoping alone misses.
  *
- * Because bureau filtering happens after fetching, "caught up to
+ * A filing is kept if it matches EITHER configured scope - broadening
+ * coverage, not narrowing it further.
+ *
+ * Because filtering happens after fetching, "caught up to
  * seenCaseNumbers" is evaluated against the filtered (kept) rows, not the
  * raw page - otherwise a page full of non-matching filings (the common
- * case when bureau-scoped) would look like "still finding new stuff"
- * forever and never stop. A page with zero matching rows can't answer
- * that question either way, so it falls through to the raw end-of-results
- * check instead.
+ * case when scoped) would look like "still finding new stuff" forever and
+ * never stop. A page with zero matching rows can't answer that question
+ * either way, so it falls through to the raw end-of-results check instead.
  *
  * @param {{ seenCaseNumbers: Set<string> }} ctx
  */
 export async function fetchFilings({ seenCaseNumbers }) {
   const proceedingsFilter = (process.env.FCC_ECFS_PROCEEDINGS || '').trim();
   const bureauFilter = (process.env.FCC_ECFS_BUREAU || '').trim();
+  const types =
+    process.env.FCC_ECFS_TYPES === undefined
+      ? DEFAULT_ADJUDICATORY_TYPES
+      : process.env.FCC_ECFS_TYPES.split(',').map((t) => t.trim()).filter(Boolean);
   const allRows = [];
 
   for (let page = 0; page < MAX_PAGES; page++) {
@@ -147,7 +187,7 @@ export async function fetchFilings({ seenCaseNumbers }) {
     const filings = await fetchPage(offset, proceedingsFilter);
     if (filings.length === 0) break;
 
-    const matching = filings.filter((f) => matchesBureau(f, bureauFilter));
+    const matching = filings.filter((f) => matchesScope(f, bureauFilter, types));
     const rows = matching.map(mapFiling).filter((r) => r.caseNumber);
     allRows.push(...rows);
 
