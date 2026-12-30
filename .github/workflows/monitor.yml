@@ -69,6 +69,16 @@ jobs:
             echo "Push failed, reconciling with origin and retrying ($attempt)..."
             git fetch origin "${GITHUB_REF_NAME}"
             git reset --soft "origin/${GITHUB_REF_NAME}"
+            # `reset --soft` only moves HEAD - the index still matches this
+            # run's own (possibly stale) checkout. Anything origin has that
+            # this checkout never saw (e.g. a source file merged by another
+            # PR while this run was in flight) now looks like a staged
+            # deletion, and this run never legitimately changes anything
+            # outside data/+docs/ anyway - so take origin's version of
+            # everything else outright before reconciling data/docs. This
+            # closes the exact gap that once let a stale run silently wipe
+            # out newly-merged source/test/docs files from main.
+            git checkout "origin/${GITHUB_REF_NAME}" -- . ':!data' ':!docs'
             node scripts/reconcile-push-conflict.mjs
             git add data/ docs/
             if git diff --cached --quiet; then
