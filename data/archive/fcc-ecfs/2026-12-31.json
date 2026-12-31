@@ -1,0 +1,28 @@
+[
+  {
+    "source": "fcc-ecfs",
+    "sourceLabel": "FCC ECFS",
+    "caseName": "Customer Comment Docket For Section 214 Technology Transition Discontinuances",
+    "caseNumber": "26110087703",
+    "dateFiled": "12/30/2026",
+    "caseType": "COMPLAINT",
+    "status": "DISSEMINATED",
+    "location": "Jeff Kruger",
+    "region": "",
+    "url": "https://www.fcc.gov/ecfs/search/search-filings/filing/26110087703",
+    "archivedAt": "2026-12-31T00:05:30.353Z"
+  },
+  {
+    "source": "fcc-ecfs",
+    "sourceLabel": "FCC ECFS",
+    "caseName": "Petition For Rulemaking",
+    "caseNumber": "26110087709",
+    "dateFiled": "12/30/2026",
+    "caseType": "PETITION",
+    "status": "DISSEMINATED",
+    "location": "Mason Allen Reid",
+    "region": "",
+    "url": "https://www.fcc.gov/ecfs/search/search-filings/filing/26110087709",
+    "archivedAt": "2026-12-31T00:05:30.353Z"
+  }
+]
