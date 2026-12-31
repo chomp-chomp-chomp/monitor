@@ -1,6 +1,79 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-31T12:03:09.597Z",
-  "lastSuccessfulCheckAt": "2026-12-31T12:03:09.597Z",
-  "records": []
+  "checkedAt": "2026-12-31T16:02:47.583Z",
+  "lastSuccessfulCheckAt": "2026-12-31T16:02:47.583Z",
+  "records": [
+    {
+      "source": "fcc-ecfs",
+      "sourceLabel": "FCC ECFS",
+      "caseName": "Facilitating Implementation of Next Generation 911 Services (NG911)",
+      "caseNumber": "26110087715",
+      "dateFiled": "12/30/2026",
+      "caseType": "OPPOSE",
+      "status": "DISSEMINATED",
+      "location": "North Central Texas Emergency Communications District (“NCT9-1-1”)",
+      "region": "",
+      "url": "https://www.fcc.gov/ecfs/search/search-filings/filing/26110087715"
+    },
+    {
+      "source": "fcc-ecfs",
+      "sourceLabel": "FCC ECFS",
+      "caseName": "Section 224 Pole Attachment Complaint:  Restricted Proceedings (Fee Required).",
+      "caseNumber": "26110087712",
+      "dateFiled": "12/30/2026",
+      "caseType": "COMPLAINT",
+      "status": "DISSEMINATED",
+      "location": "Planet Fiber NJ LLC",
+      "region": "",
+      "url": "https://www.fcc.gov/ecfs/search/search-filings/filing/26110087712"
+    },
+    {
+      "source": "fcc-ecfs",
+      "sourceLabel": "FCC ECFS",
+      "caseName": "Section 224 Pole Attachment Complaint:  Restricted Proceedings (Fee Required).",
+      "caseNumber": "26110087717",
+      "dateFiled": "12/30/2026",
+      "caseType": "COMPLAINT",
+      "status": "DISSEMINATED",
+      "location": "Planet Fiber NJ LLC",
+      "region": "",
+      "url": "https://www.fcc.gov/ecfs/search/search-filings/filing/26110087717"
+    },
+    {
+      "source": "fcc-ecfs",
+      "sourceLabel": "FCC ECFS",
+      "caseName": "Section 224 Pole Attachment Complaint:  Restricted Proceedings (Fee Required).",
+      "caseNumber": "26110087718",
+      "dateFiled": "12/30/2026",
+      "caseType": "COMPLAINT",
+      "status": "DISSEMINATED",
+      "location": "Planet Fiber NJ LLC",
+      "region": "",
+      "url": "https://www.fcc.gov/ecfs/search/search-filings/filing/26110087718"
+    },
+    {
+      "source": "fcc-ecfs",
+      "sourceLabel": "FCC ECFS",
+      "caseName": "Section 224 Pole Attachment Complaint:  Restricted Proceedings (Fee Required).",
+      "caseNumber": "26110087720",
+      "dateFiled": "12/30/2026",
+      "caseType": "COMPLAINT",
+      "status": "DISSEMINATED",
+      "location": "Planet Fiber NJ LLC",
+      "region": "",
+      "url": "https://www.fcc.gov/ecfs/search/search-filings/filing/26110087720"
+    },
+    {
+      "source": "fcc-ecfs",
+      "sourceLabel": "FCC ECFS",
+      "caseName": "Next Generation 911 (NG911) Challenge Petitions",
+      "caseNumber": "26110087721",
+      "dateFiled": "12/30/2026",
+      "caseType": "OPPOSE",
+      "status": "DISSEMINATED",
+      "location": "North Central Texas Emergency Communications District (“NCT9-1-1”)",
+      "region": "",
+      "url": "https://www.fcc.gov/ecfs/search/search-filings/filing/26110087721"
+    }
+  ]
 }
