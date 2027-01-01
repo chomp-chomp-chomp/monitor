@@ -1,19 +1,6 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-31T20:02:51.100Z",
-  "lastSuccessfulCheckAt": "2026-12-31T20:02:51.100Z",
-  "records": [
-    {
-      "source": "fcc-ecfs",
-      "sourceLabel": "FCC ECFS",
-      "caseName": "Petition For Rulemaking",
-      "caseNumber": "26110087744",
-      "dateFiled": "12/31/2026",
-      "caseType": "PET RM",
-      "status": "DISSEMINATED",
-      "location": "One Ministries Fort Bragg Inc",
-      "region": "",
-      "url": "https://www.fcc.gov/ecfs/search/search-filings/filing/26110087744"
-    }
-  ]
+  "checkedAt": "2027-01-01T00:06:28.084Z",
+  "lastSuccessfulCheckAt": "2027-01-01T00:06:28.084Z",
+  "records": []
 }
